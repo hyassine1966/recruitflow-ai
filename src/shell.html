@@ -12,7 +12,7 @@
    <button data-a="nav" data-p="candidates"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Candidates</span></button>
    <button data-a="nav" data-p="interviews"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Interviews</span></button>
    <button data-a="nav" data-p="tasks"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span>Tasks</span><b class="cnt" id="tcnt"></b></button>
-   <button data-a="nav" data-p="copilot" class="ai"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI Recruiter</span></button>
+   <button data-a="nav" data-p="copilot" class="ai"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Claudruit</span></button>
    <button data-a="nav" data-p="reports"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports</span></button>
   </nav>
   <div class="grow"></div>
@@ -26,16 +26,17 @@
   <header class="top">
    <div class="search"><svg class="i s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gs" placeholder="Search candidates, vacancies, skills, cities…" autocomplete="off" aria-label="Global search"><kbd>/</kbd><div class="sres" id="sres"></div></div>
    <span class="sp"></span>
-   <button class="btn ai" data-a="cpopen"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Copilot</button>
+   <button class="btn ai" data-a="cpopen"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Claudruit</button>
    <button class="iconbtn" data-a="nav" data-p="notifs" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg><span class="dot" id="ndot"></span></button>
   </header>
   <main class="content" id="view"></main>
  </div>
 </div>
-<aside class="cp" id="cp" aria-label="RecruitFlow Copilot">
- <div class="cph"><span class="logo" style="width:28px;height:28px"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div style="flex:1"><b>RecruitFlow Copilot</b><div class="small muted">Answers from your recruitment data</div></div><button class="btn sm ghost" data-a="cpclear">Clear</button><button class="iconbtn" data-a="cpclose" aria-label="Close Copilot"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+<aside class="cp" id="cp" aria-label="Claudruit AI Recruiter">
+ <div class="cph"><span class="clogo"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><div style="flex:1"><b>Claudruit</b><div class="small muted">AI Recruiter · you make the decisions</div></div><button class="btn sm ghost" data-a="cpclear" title="Clear conversation">Clear</button><button class="iconbtn" data-a="cpclose" aria-label="Close Claudruit"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+ <div class="cpctx" id="cpctx"></div>
  <div class="cpb" id="cpb"></div>
- <form class="cpf" data-form="ask"><input name="q" placeholder="Ask Copilot…" aria-label="Ask Copilot" autocomplete="off"><button class="btn p" type="submit" aria-label="Send"><svg class="i s" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></form>
+ <form class="cpf" data-form="ask"><input name="q" placeholder="Ask Claudruit…" aria-label="Ask Claudruit" autocomplete="off"><button class="btn p" type="submit" aria-label="Send"><svg class="i s" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></form>
 </aside>
 <div class="ov" id="ov"></div>
 <div class="toast" id="toast" role="status"></div>

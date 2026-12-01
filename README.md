@@ -22,7 +22,8 @@ src/
   logic.js        Evidence engine, next best action, CV parser, AI generators
   app1.js         Home, Morning Recruiter, vacancies, pipeline, interviews
   app2.js         Candidates, Candidate 360, tasks, reports, search, settings
-  app3.js         Modals, CV upload flow, Copilot, drag-and-drop, events
+  claudruit.js    Claudruit AI Recruiter: context, intents, sources
+  app3.js         Modals, CV upload flow, drag-and-drop, events
 ```
 
 After editing a file in `src/`, run `python3 build.py` to regenerate `index.html`.
@@ -40,7 +41,7 @@ Candidate and Application are separate: a candidate can have several application
 - **Vacancy detail**: overview with an AI summary, Kanban pipeline with drag-and-drop and undo, candidates, interviews, activity and insights
 - **Candidate 360**: next best action, evidence against vacancy requirements, missing information, experience, skills, applications, interviews, notes, communication, documents and activity
 - **CV upload**: real text extraction from PDF (pdf.js), DOCX (mammoth) and TXT in the browser, with rule-based field extraction. Missing fields show as "Not found in CV"
-- **RecruitFlow Copilot**: side panel and full page; answers from the app data and shows its sources
+- **Claudruit (AI Recruiter)**: side panel and full page. Context-aware (candidate, vacancy, interview), labels information as confirmed, evidence found, partial, not found or unknown, and cites its sources. "Claudruit provides the intelligence. The recruiter makes the decision."
 - **Interviews**: scheduling and structured feedback with an AI summary
 - **Tasks** with AI-suggested tasks, **Reports**, **Notifications**, global search (press `/`)
 
@@ -56,6 +57,6 @@ Candidate and Application are separate: a candidate can have several application
 
 - All candidate data is fictional. Dates are relative to today, so Emma Janssens' interview is always "today at 14:00".
 - Email, calendar and reminder integrations are simulated and logged in the app.
-- Copilot uses deterministic intent matching over the app data, not a live LLM, so the demo is predictable.
+- Claudruit uses deterministic intent matching over the app data, not a live LLM, so the demo is predictable.
 - State lives in memory: reloading the page resets the demo.
 - Historical KPIs in Reports (time to hire, first contact, conversion, acceptance) are demo figures.

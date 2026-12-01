@@ -58,7 +58,8 @@ function mFeedback(id){const i=iv(id),a=app(i.app),c=cand(a.cand);const comps=CO
  <div class="guard">No automated hiring recommendation is generated. After submission, AI summarises the evidence you recorded.</div>`,
  `${btn('fbfill','Fill demo feedback',{p:id,cls:'ghost'})}<span style="flex:1"></span>${btn('mclose','Cancel')}${btn('fbok','Submit feedback',{p:id,cls:'p'})}`,true)}
 function doFeedback(id){const i=iv(id),a=app(i.app),c=cand(a.cand);const comps={};COMPS.forEach(([k])=>{const r=document.querySelector(`input[name=fb_${k}]:checked`);if(r)comps[k]=r.value});
- const sal=val('fb_sal').trim(),avl=val('fb_av').trim();if(sal&&sal!==c.salary){c.salary=sal;log(`Salary expectation recorded — ${c.name}`,{cand:c.id,app:a.id,vac:a.vac})}if(avl&&avl!==c.avail){c.avail=avl;log(`Availability recorded — ${c.name}`,{cand:c.id,app:a.id,vac:a.vac})}
+ const sal=val('fb_sal').trim(),avl=val('fb_av').trim();const f0by=i.ivs.includes(ME)?ME:i.ivs[0];if(sal&&sal!==c.salary){c.salary=sal;log(`Salary expectation recorded — ${c.name}`,{cand:c.id,app:a.id,vac:a.vac})}if(avl&&avl!==c.avail){c.avail=avl;log(`Availability recorded — ${c.name}`,{cand:c.id,app:a.id,vac:a.vac})}
+ c.confirmed=c.confirmed||{};if(sal)c.confirmed.salary=`Recorded by ${uname(f0by)} — ${i.type}, ${fmtDs(i.at)}`;if(avl)c.confirmed.avail=`Recorded by ${uname(f0by)} — ${i.type}, ${fmtDs(i.at)}`;
  const f={id:nid('f'),iv:id,by:i.ivs.includes(ME)?ME:i.ivs[0],at:Date.now(),notes:val('fb_n').trim(),comps};S.feedback.push(f);i.feedback=f.id;i.status='completed';
  log(`Feedback submitted — ${c.name}, ${i.type}`,{cand:c.id,app:a.id,vac:a.vac,type:'feedback'});notify('new',`Feedback submitted for ${c.name} (${i.type})`,{v:'cand',id:c.id});
  S.tasks.filter(t=>t.status==='open'&&/request feedback/i.test(t.title)&&t.title.includes(c.name)).forEach(t=>{if(!fbMissing().some(x=>t.title.includes(cand(app(x.app).cand).name)))t.status='done'});
@@ -132,86 +133,6 @@ function applyUpload(){const c=cand(U.cand),x=U.data;const fill=(k,vv)=>{if((c[k
  S.documents.push({id:nid('d'),cand:c.id,name:U.fname,size:Math.max(1,Math.round((U.text||'').length/1024*4))+' KB',at:Date.now(),kind:'CV',text:U.text});
  log(`CV uploaded — ${U.fname}`,{cand:c.id,app:primaryApp(c.id)?.id,vac:primaryApp(c.id)?.vac,type:'doc'});closeModal();render();toast('CV attached. Only empty fields were filled.')}
 
-/* ================= COPILOT ================= */
-function findCand(q){const l=q.toLowerCase();let c=S.candidates.find(c=>l.includes(c.name.toLowerCase()));if(c)return c;
- const f=S.candidates.filter(c=>new RegExp('\\b'+c.first.toLowerCase()+'\\b').test(l));if(f.length===1)return f[0];if(f.length>1)return f.find(c=>primaryApp(c.id)?.status==='active')||f[0];
- if(/\b(this|the) candidate|\bher\b|\bhim\b|\bthem\b/.test(l)&&RT.v==='cand')return cand(RT.id);return null}
-function findVac(q){const l=q.toLowerCase();return S.vacancies.find(v=>l.includes(v.title.toLowerCase()))||S.vacancies.find(v=>l.includes(v.title.toLowerCase().split(' ').slice(0,2).join(' ')))||(RT.v==='vac'?vac(RT.id):null)}
-const li=(c,a,right='')=>`<div class="li click" data-a="cand" data-p="${c.id}" data-q="${a?.id||''}">${av(c.name,'sm')}<div style="flex:1"><b>${esc(c.name)}</b><div class="small muted">${esc(c.title)}${a?' · '+esc(vac(a.vac).title):''}</div></div>${right}</div>`;
-const mini=items=>`<div class="mini list">${items.join('')}</div>`;
-function answer(q){const l=q.toLowerCase();const c=findCand(q),v=findVac(q);
- if(/(age|how old|gender|male|female|religio|ethnic|nationality|race|pregnan|disab|married|children|sexual|orientation|politic)/.test(l))
-  return`<p>I don't infer or use protected characteristics such as age, gender, ethnicity, nationality, religion, disability, sexual orientation or political beliefs — not even when the information could be guessed from a CV.</p><p>I can help with job-related evidence instead: experience, skills, languages and interview feedback against the vacancy's explicit requirements.</p>`;
- if(/(should (i|we) (hire|reject|pick)|who (should|to) (hire|reject)|best candidate|top candidate|\brank|ranking|match score|score the|who is the best|most suitable)/.test(l)){const vv=v||vac('v1');const ap=vApps(vv.id).filter(a=>['INTERVIEW','FINAL','OFFER'].includes(a.stage));
-  return`<p>I can't decide who should be hired or rejected, and I don't rank candidates with an overall score — that decision stays with you. Here is the evidence per explicit must-have requirement for candidates in the interview stages of <b>${esc(vv.title)}</b>:</p>
-  <div class="mini tw"><table class="t small"><thead><tr><th>Candidate</th>${vv.must.map((r,i)=>`<th title="${esc(r)}">M${i+1}</th>`).join('')}<th>Stage</th></tr></thead><tbody>${ap.map(a=>{const cc=cand(a.cand);return`<tr class="click" data-a="cand" data-p="${cc.id}" data-q="${a.id}"><td>${esc(cc.name)}</td>${mustRows(cc,a).map(r=>`<td><span class="edots"><i class="${r.status==='found'?'f':r.status==='partial'?'p':'n'}"></i></span></td>`).join('')}<td>${STAGE_L[a.stage]}</td></tr>`}).join('')}</tbody></table></div>
-  <p class="small muted">${vv.must.map((r,i)=>`M${i+1}: ${esc(r)}`).join(' · ')}</p><p><b>Recruiter review recommended.</b> Open a profile to see the evidence behind each status.</p>${basis('CV evidence and interview feedback per requirement.')}`}
- if(/(attention|priorit|today|morning|what should i (do|focus))/.test(l)&&!c){const m=morning();
-  return`<p>Here's what needs your attention today:</p><ol>${m.map(x=>`<li><b>${x.h}</b> — ${esc(x.t)}${x.a?` ${btn(x.a[0],x.a[1],{p:x.a[2]||'',cls:'sm'})}`:''}</li>`).join('')}</ol>${basis('interview records, communication log, CV evidence for AI Consultant HR and today\'s calendar.')}`}
- if(/(prepare|prep|brief me|get ready)/.test(l)&&c)return prepAnswer(c);
- if(/(missing|unknown|gaps?|validate|don.t know)/.test(l)&&c){const a=primaryApp(c.id);const m=missingInfo(c,a);
-  return`<p>For <b>${esc(c.name)}</b> (${esc(vac(a.vac).title)}), this information is missing or not evidenced in the CV:</p><ul>${m.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Nothing — all explicit requirements have evidence.</li>'}</ul>
-  <p>I won't fill these in. ${m.length?'Validate them in the next conversation or ask the candidate directly.':''}</p><div class="row">${btn('msg','Ask candidate',{p:c.id,q:a.id,cls:'sm',icon:'send'})}${btn('cand','Open profile',{p:c.id,q:a.id,cls:'sm'})}</div>${basis(`CV extraction and evidence check against ${esc(vac(a.vac).title)} requirements; salary and availability fields.`)}`}
- if(/(waiting|no (update|contact|communication|response)|stale|not been contacted|haven.t heard|follow.?up)/.test(l)){const n=+(l.match(/(\d+)\s*(working )?days?/)||[])[1]||5;
-  const lst=activeApps().filter(a=>a.stage!=='OFFER'&&wdSince(a)>n).sort((a,b)=>a.lastContact-b.lastContact);
-  return`<p>${lst.length} candidate${lst.length===1?' has':'s have'} been waiting more than ${n} working days since the last communication:</p>${mini(lst.map(a=>li(cand(a.cand),a,`<span class="flag">${wdSince(a)} wd</span>`)))}
-  <div class="row" style="margin-top:8px">${btn('flt','Review candidates',{p:'stale',cls:'sm'})}${btn('mktasks','Create follow-up tasks',{p:n,cls:'sm ai',icon:'spark'})}</div>${basis('last logged email or system communication per active application, in working days.')}`}
- if(/(summar|status of|progress|how is|how's|overview)/.test(l)&&v){const ap=vApps(v.id);const s=vacSummary(v,ap);const nxt=S.interviews.filter(i=>i.status==='scheduled'&&app(i.app).vac===v.id).sort((a,b)=>a.at-b.at).slice(0,3);
-  return`<p><b>${esc(v.title)}</b> — open ${daysOpen(v)} days · hiring manager ${esc(uname(v.hm))}</p><p>${esc(s.text)}</p>
-  <ul>${STAGES.map(st=>`<li>${STAGE_L[st]}: <b>${S.applications.filter(a=>a.vac===v.id&&a.status!=='rejected'&&a.stage===st).length}</b></li>`).join('')}</ul>
-  ${nxt.length?`<p><b>Next interviews</b></p>${mini(nxt.map(i=>li(cand(app(i.app).cand),app(i.app),`<span class="small muted">${dayLabel(i.at)} ${fmtT(i.at)}</span>`)))}`:''}
-  <div class="row" style="margin-top:8px">${btn('vac','Open vacancy',{p:v.id,cls:'sm'})}</div>${basis(esc(s.b))}`}
- const em=q.match(/(?:evidence of|with|experience (?:with|in)|knows?|skilled in)\s+(.+?)(?:\?|$)/i);
- if(em&&/(evidence|experience|knows?|skilled)/.test(l)&&!c){const terms=em[1].replace(/\b(experience|skills?|both|the|for .*$)\b/gi,' ').split(/,| and | & /).map(s=>s.trim()).filter(s=>s.length>1);
-  if(terms.length){const pool=v?vApps(v.id):activeApps();const res=[];
-   for(const a of pool){const cc=cand(a.cand);const ev=terms.map(t=>termEvidence(cc,t));if(ev.every(Boolean))res.push([cc,a,ev])}
-   res.sort((x,y)=>STAGES.indexOf(x[1].stage)-STAGES.indexOf(y[1].stage));
-   return`<p>I found ${res.length} candidate${res.length===1?'':'s'}${v?` for <b>${esc(v.title)}</b>`:''} with evidence of ${terms.map(t=>'<b>'+esc(t)+'</b>').join(' and ')}:</p>
-   ${res.length?mini(res.map(([cc,a,ev])=>`<div class="li click" data-a="cand" data-p="${cc.id}" data-q="${a.id}" style="align-items:flex-start">${av(cc.name,'sm')}<div style="flex:1"><b>${esc(cc.name)}</b> <span class="small muted">· ${STAGE_L[a.stage]}</span>${ev.map((e,i)=>`<div class="small"><span class="muted">${esc(terms[i][0].toUpperCase()+terms[i].slice(1))}:</span> ${esc(e)}</div>`).join('')}</div></div>`)):''}
-   <p>Would you like to review their profiles? Results are listed by stage, not ranked.</p>${basis('skills, work history and role descriptions in each candidate profile.')}`}}
- if(/(show|list|candidates for|pipeline|who (is|are) (in|applied))/.test(l)&&v){const ap=vApps(v.id);
-  return`<p><b>${esc(v.title)}</b> has ${ap.length} active candidates. Listed by stage (not ranked). Dots show must-have evidence.</p>${STAGES.filter(s=>ap.some(a=>a.stage===s)).map(s=>`<p style="margin:10px 0 4px"><b>${STAGE_L[s]}</b> (${ap.filter(a=>a.stage===s).length})</p>${mini(ap.filter(a=>a.stage===s).map(a=>li(cand(a.cand),null,evDots(cand(a.cand),a))))}`).join('')}
-  <div class="row" style="margin-top:8px">${btn('vacp','Open pipeline',{p:v.id,cls:'sm'})}</div>${basis(`${ap.length} active applications and CV evidence against ${v.must.length} must-have requirements.`)}`}
- if(/feedback/.test(l)){const f=fbMissing();return`<p>${f.length} completed interview${f.length===1?' is':'s are'} missing feedback:</p>${mini(f.map(i=>li(cand(app(i.app).cand),app(i.app),`<span class="small muted">${esc(i.ivs.map(uname).join(', '))}</span>`)))}<div class="row" style="margin-top:8px">${btn('reqfb','Request feedback',{cls:'sm'})}</div>${basis('interviews with status “completed” and no feedback record.')}`}
- if(/offer/.test(l)){const o=offersPending();return`<p>${o.length} offer${o.length===1?'':'s'} pending:</p>${mini(o.map(a=>li(cand(a.cand),a,`<span class="badge warn">${esc(a.offer.status)}</span>`)))}${basis('applications in the Offer stage.')}`}
- if(c){const a=primaryApp(c.id);const rows=evidence(c,a);const na=nextAction(c,a);
-  return`<p><b>${esc(c.name)}</b> — ${esc(c.title)}, ${esc(c.loc)} · ${c.years??'?'} years experience. Applied for <b>${esc(vac(a.vac).title)}</b>, currently in <b>${STAGE_L[a.stage]}</b>.</p>
-  <p><b>Evidence found:</b> ${esc(rows.filter(r=>r.status==='found').map(r=>reqShort(r.req)).join(', ')||'none yet')}.</p><p><b>To validate:</b> ${esc(missingInfo(c,a).join(', ')||'nothing')}.</p><p><b>Next best action:</b> ${esc(na.text)}</p>
-  <div class="row">${btn('cand','Open Candidate 360',{p:c.id,q:a.id,cls:'sm'})}${btn('ask','Prepare interview',{p:'Prepare my interview with '+c.name+'.',cls:'sm ai',icon:'spark'})}</div>${basis('candidate profile, CV evidence, interview records.')}`}
- const words=l.replace(/[?.!]/g,'').split(/\s+/).filter(w=>w.length>3&&!['which','candidates','candidate','show','have','with','what','about','find','that','from','there','their','does','anyone'].includes(w));
- for(const w of words){const r=searchAll(w);if(r.c.length&&r.c.length<40)return`<p>I found ${r.c.length} candidate${r.c.length===1?'':'s'} matching “${esc(w)}”:</p>${mini(r.c.slice(0,8).map(cc=>li(cc,primaryApp(cc.id))))}${basis('name, title, location, skills and vacancy fields.')}`}
- return`<p>I can help with recruitment data in this workspace. Try:</p><div class="sugs">${SUGS.slice(0,5).map(s=>`<button class="sug" data-a="ask" data-p="${esc(s)}">${ic('spark','s')}${esc(s)}</button>`).join('')}</div>`}
-function termEvidence(c,t){const tl=t.toLowerCase();
- if(/recruit|talent acquisition/.test(tl)){const roles=c.history.filter(h=>/recruit|talent|sourc/i.test(h.role));const n=roles.reduce((s,h)=>s+yrs(h),0);return n?`${n} year${n>1?'s':''} (${roles.map(h=>h.role).join(', ')})`:null}
- const hd=c.history.find(h=>h.desc.toLowerCase().includes(tl));if(hd){const s=hd.desc.split(/(?<=\.)\s+/).find(x=>x.toLowerCase().includes(tl));return`${s.replace(/\.$/,'')} (${hd.org})`}
- const sk=c.skills.find(s=>s.toLowerCase().includes(tl));if(sk)return`listed in skills (${sk})`;
- const hr=c.history.find(h=>h.role.toLowerCase().includes(tl));if(hr)return`role: ${hr.role} at ${hr.org}`;return null}
-function prepLine(l){if(l.startsWith('≈'))return l.split(':')[0];const m=l.match(/^(.*?): “(.*)”$/);if(m)return`${m[2]} (${m[1].replace(/^Work history — /,'').replace(/^Indirect — /,'indirect, ').toLowerCase()==='skills'?'listed in skills':m[1].replace(/^Work history — /,'')})`;return l}
-function prepAnswer(c){const a=primaryApp(c.id);const v=vac(a.vac);const up=nextIv(a.id);const rows=evidence(c,a);const miss=missingInfo(c,a);
- const found=rows.filter(r=>r.status==='found');const prev=ivOfApp(a.id).filter(i=>i.feedback).map(i=>({i,f:fb(i.feedback)}));
- const Q=[];const has=re=>found.some(r=>re.test(r.req));const gap=re=>miss.some(m=>re.test(m));
- if(has(/technology|ats|hris/i))Q.push('Tell me about a recruitment process you improved using technology.');
- if(gap(/consult/i))Q.push('What experience do you have advising stakeholders or internal clients?');else if(has(/stakeholder/i))Q.push('Describe a situation where you had to align stakeholders with different priorities.');
- if(gap(/\bai\b/i))Q.push('Have you worked with AI tools in HR or recruitment? What was your role?');
- if(c.skills.some(s=>/workday/i.test(s)))Q.push('Tell me about your experience with Workday.');
- miss.filter(m=>!/consult|\bai\b|salary|availability/i.test(m)).forEach(m=>Q.push(`Can you give a concrete example that shows your ${m.toLowerCase()}?`));
- if(gap(/salary|availability/i))Q.push('What are your salary expectations and availability?');
- return`<p><b>${esc(c.first)}</b> is interviewing for <b>${esc(v.title)}</b>.${up?` Next: ${up.type}, ${dayLabel(up.at).toLowerCase()} at ${fmtT(up.at)} with ${esc(up.ivs.map(uname).join(', '))}.`:''}</p>
- <p><b>Relevant evidence</b></p><ul>${found.map(r=>`<li><b>${esc(reqShort(r.req))}:</b> ${esc(prepLine(r.lines[0]))}</li>`).join('')}${prev.map(({i,f})=>`<li><b>${i.type} (${esc(uname(f.by))}):</b> ${esc(fbSummary(f).s.join(', ')||'no strong evidence recorded')}</li>`).join('')}</ul>
- <p><b>Areas requiring validation</b></p><ul>${miss.map(m=>`<li>${esc(m)}</li>`).join('')||'<li>None</li>'}</ul>
- <p><b>Suggested questions</b></p><ol>${Q.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
- <div class="row">${btn('prepnote','Save as interview prep note',{p:c.id,q:a.id,cls:'sm',icon:'note'})}${btn('cand','Open Candidate 360',{p:c.id,q:a.id,cls:'sm'})}${up?'':btn('sched','Schedule interview',{p:a.id,cls:'sm'})}</div>
- ${basis(`CV evidence against ${v.must.length+v.nice.length} ${esc(v.title)} requirements${prev.length?`, ${prev.length} previous interview feedback record${prev.length>1?'s':''}`:''} and missing-information check.`)}
- <div class="guard">Questions are job-related and based on documented evidence only. No hiring recommendation is made.</div>`}
-function ask(q){q=String(q||'').trim();if(!q)return;openCopilot();S.chat.push({r:'u',h:esc(q)});S.chat.push({r:'t'});renderChat();
- setTimeout(()=>{S.chat.pop();let h;try{h=answer(q)}catch(e){console.error(e);h='<p>Sorry — I could not process that question.</p>'}S.chat.push({r:'a',h});renderChat()},650+Math.random()*400)}
-function chatHTML(){if(!S.chat.length){const c=RT.v==='cand'?cand(RT.id):null,v=RT.v==='vac'?vac(RT.id):null;const sg=[...(c?[`Prepare my interview with ${c.name}.`,`What information is missing for ${c.first}?`]:[]),...(v?[`Summarize the ${v.title} recruitment process.`,`Show candidates for ${v.title}.`]:[]),...SUGS].filter((x,i,a)=>a.indexOf(x)===i).slice(0,6);
-  return`<div class="msg a"><p><b>Hi ${esc(uname(ME).split(' ')[0])}, I'm RecruitFlow Copilot.</b></p><p>I retrieve, summarise and organise your recruitment data and always show what I based it on. Hiring decisions stay with you.</p></div><div class="sugs">${sg.map(s=>`<button class="sug" data-a="ask" data-p="${esc(s)}">${ic('spark','s')}${esc(s)}</button>`).join('')}</div>`}
- return S.chat.map(m=>m.r==='t'?'<div class="msg a typing"><i></i><i></i><i></i></div>':`<div class="msg ${m.r}">${m.h}</div>`).join('')}
-function renderChat(){for(const id of['cpb','cpb2']){const el=document.getElementById(id);if(el){el.innerHTML=chatHTML();el.scrollTop=el.scrollHeight}}}
-function openCopilot(){if(RT.v==='copilot')return;UI.copilot=true;$('#cp').classList.add('on');renderChat();setTimeout(()=>$('#cp input')?.focus(),200)}
-function closeCopilot(){UI.copilot=false;$('#cp').classList.remove('on')}
-
 /* ================= KANBAN ================= */
 function bindKanban(){document.querySelectorAll('.kc').forEach(k=>{k.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',k.dataset.app);e.dataTransfer.effectAllowed='move';k.classList.add('drag')});k.addEventListener('dragend',()=>k.classList.remove('drag'))});
  document.querySelectorAll('.kcol').forEach(col=>{col.addEventListener('dragover',e=>{e.preventDefault();col.classList.add('over')});col.addEventListener('dragleave',e=>{if(!col.contains(e.relatedTarget))col.classList.remove('over')});
@@ -223,7 +144,7 @@ function showSearch(q){const r=searchAll(q),el=$('#sres');if(!q.trim()){el.class
  el.innerHTML=`${r.v.length?`<h5>VACANCIES</h5>${r.v.slice(0,4).map(v=>`<button data-a="vac" data-p="${v.id}">${ic('brief','s')}<span style="flex:1"><b>${esc(v.title)}</b> <span class="small muted">${esc(v.dept)} · ${esc(v.loc)}</span></span></button>`).join('')}`:''}
  ${r.c.length?`<h5>CANDIDATES</h5>${r.c.slice(0,7).map(c=>`<button data-a="cand" data-p="${c.id}">${av(c.name,'sm')}<span style="flex:1"><b>${esc(c.name)}</b> <span class="small muted">${esc(c.title)} · ${esc(c.loc)}</span></span></button>`).join('')}`:''}
  ${!r.v.length&&!r.c.length?'<div class="empty small">No matches</div>':`<button data-a="sall" data-p="${esc(q)}"><span class="small" style="color:var(--pri)">See all ${r.c.length+r.v.length} results ${ic('right','s')}</span></button>`}
- <button data-a="ask" data-p="${esc(q)}">${ic('spark','s')}<span class="small">Ask Copilot: “${esc(q)}”</span></button>`;el.classList.add('on')}
+ <button data-a="ask" data-p="${esc(q)}">${ic('spark','s')}<span class="small">Ask Claudruit: “${esc(q)}”</span></button>`;el.classList.add('on')}
 
 /* ================= ACTIONS ================= */
 const ACT={
@@ -269,9 +190,9 @@ const ACT={
  doctext:p=>{const d=byId(S.documents,p);modal(esc(d.name),`<div class="gen" style="max-height:60vh;overflow:auto">${esc(d.text)}</div>`,btn('mclose','Close'),true)},
  nba:(p,q)=>{const a=app(q),c=cand(a.cand);({prep:()=>ask(`Prepare my interview with ${c.name}.`),note:()=>mNote(c.id,q),move:()=>mMove(q),sched:()=>mSched(q),screen:()=>mSched(q,'Recruiter Screening'),msg:()=>mMsg(c.id,q),reqfb:()=>mReqFb()})[p]?.()},
  prepc:p=>ask(`Prepare my interview with ${cand(p).name}.`),
- prepnote:(p,q)=>{const last=[...S.chat].reverse().find(m=>m.r==='a');const tmp=document.createElement('div');tmp.innerHTML=last.h;tmp.querySelectorAll('.row,.basis,.guard').forEach(x=>x.remove());
-  S.notes.push({id:nid('n'),cand:p,app:q,at:Date.now(),by:ME,text:'Interview preparation (Copilot draft, reviewed):\n'+[...tmp.querySelectorAll('p,li')].map(x=>(x.tagName==='LI'?'• ':'')+x.textContent).join('\n')});log(`Note added — interview preparation for ${cand(p).name}`,{cand:p,app:q,vac:app(q).vac,type:'note'});render();toast('Saved to notes')},
- ask:p=>{closeSearch();ask(p)},cpopen:()=>openCopilot(),cpclose:closeCopilot,cpclear:()=>{S.chat=[];renderChat()},
+ prepnote:(p,q)=>{const last=[...S.chat].reverse().find(m=>m.r==='a');const tmp=document.createElement('div');tmp.innerHTML=last.h;tmp.querySelectorAll('.cpact,.srcs,.basis,.guard,.badge,.src').forEach(x=>x.remove());
+  S.notes.push({id:nid('n'),cand:p,app:q,at:Date.now(),by:ME,text:'Interview preparation (Claudruit draft, reviewed by recruiter):\n'+[...tmp.querySelectorAll('p,li')].map(x=>(x.tagName==='LI'?'• ':'')+x.textContent.replace(/\s+/g,' ').trim()).join('\n')});log(`Note added — interview preparation for ${cand(p).name}`,{cand:p,app:q,vac:app(q).vac,type:'note'});render();toast('Saved to notes')},
+ ask:p=>{closeSearch();ask(p)},ivai:p=>{UI.ctxIv=p;openCopilot()},ivgo:p=>{UI.ivTab=p||'upcoming';go('interviews')},cfq:p=>{UI.cf={q:p,vac:'',stage:'',loc:'',flag:''};go('candidates')},cpopen:()=>openCopilot(),cpclose:closeCopilot,cpclear:()=>{S.chat=[];renderChat()},
  nopen:p=>{const n=byId(S.notifications,p);n.read=true;const k=n.link;if(k.v==='cand')go('cand',{id:k.id});else if(k.f){UI.cf={q:'',vac:'',stage:'',loc:'',flag:k.f};go('candidates')}else{if(k.tab)UI.ivTab=k.tab;go(k.v)}},
  nread:()=>{S.notifications.forEach(n=>n.read=true);render()},
  sall:p=>go('search',{q:p}),mclose:closeModal,login:()=>{$('#login').remove();try{sessionStorage.setItem('rf_in','1')}catch(e){}}};

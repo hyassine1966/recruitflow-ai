@@ -17,7 +17,7 @@ const ivThisWeek=()=>{const[a,b]=weekBounds();return S.interviews.filter(i=>i.at
 /* ================= STATE / ROUTER ================= */
 let RT={v:'home'};
 const UI={vacView:'cards',vacFilter:'All',cf:{q:'',vac:'',stage:'',loc:'',flag:''},vcf:'',ivTab:'upcoming',taskTab:'open',copilot:false,lastMove:null,aiTasks:null};
-function go(v,o={}){RT=Object.assign({v},o);render();window.scrollTo(0,0);closeSearch()}
+function go(v,o={}){RT=Object.assign({v},o);UI.ctxIv=null;render();window.scrollTo(0,0);closeSearch()}
 const NAVMAP={home:'home',vacancies:'vacancies',vac:'vacancies',newvac:'vacancies',candidates:'candidates',cand:'candidates',interviews:'interviews',tasks:'tasks',copilot:'copilot',reports:'reports',notifs:'notifs',settings:'settings',search:''};
 function render(){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===NAVMAP[RT.v]));
@@ -55,7 +55,7 @@ VIEWS.home=()=>{
  const pr=[[fm.length,'candidates awaiting interview feedback','bad','reqfb','Request feedback',''],[st.length,'candidates have not received an update for more than 5 working days','warn','flt','Review candidates','stale'],[nm.length,'high-priority candidates need recruiter review','pri','vacc','Review candidates','v1'],[oa.length,'offers await approval','warn','flt','View offers','offers']];
  const up=S.interviews.filter(i=>i.status==='scheduled').sort((a,b)=>a.at-b.at).slice(0,6);
  const acts=[...S.activities].sort((a,b)=>b.at-a.at).slice(0,9);
- return`<div class="ph"><div><h1>Home</h1><p>${fmtD(Date.now())} · Recruitment overview for ${esc(uname(ME))}</p></div><div class="row">${btn('newvac','Create vacancy',{icon:'plus'})}${btn('cpopen','Ask Copilot',{cls:'ai',icon:'spark'})}</div></div>
+ return`<div class="ph"><div><h1>Home</h1><p>${fmtD(Date.now())} · Recruitment overview for ${esc(uname(ME))}</p></div><div class="row">${btn('newvac','Create vacancy',{icon:'plus'})}${btn('cpopen','Ask Claudruit',{cls:'ai',icon:'spark'})}</div></div>
  <div class="grid g4">${kpis.map(k=>`<div class="card kpi" style="cursor:pointer" data-a="kpi" data-p="${k[3]}"><div class="l"><span class="ic">${ic(k[2],'s')}</span>${k[0]}</div><div class="v">${k[1]}</div><div class="d">${k[4]}</div></div>`).join('')}</div>
  <section class="aibox mr" style="margin-top:16px" aria-label="Morning Recruiter">
   <div class="row between"><span class="aitag">${ic('spark','s')} MORNING RECRUITER</span><span class="small muted">Prepared ${fmtT(Math.min(Date.now(),today(8)))} from ${activeApps().length} active applications, ${S.interviews.length} interviews and ${S.tasks.filter(t=>t.status==='open').length} open tasks</span></div>
@@ -128,7 +128,7 @@ VIEWS.vac=()=>{const v=vac(RT.id);if(!v)return'<div class="empty">Vacancy not fo
  return`<div class="crumb"><a data-a="nav" data-p="vacancies">Vacancies</a>${ic('chev','s')}<span>${esc(v.title)}</span></div>
  <div class="ph"><div><div class="row"><h1>${esc(v.title)}</h1><span class="badge ${v.status==='Active'?'ok':'warn'}">${v.status}</span></div>
  <p>${esc(v.dept)} · ${esc(v.loc)} / ${v.model} · ${v.type} · Hiring manager ${esc(uname(v.hm))} · Recruiter ${esc(uname(v.rec))}</p></div>
- <div class="row">${btn('askvac','Ask Copilot',{p:v.id,cls:'ai',icon:'spark'})}${btn('addcand','Add candidate',{p:v.id,icon:'plus'})}${btn('upload','Upload CV',{p:v.id,cls:'p',icon:'upload'})}</div></div>
+ <div class="row">${btn('askvac','Ask Claudruit',{p:v.id,cls:'ai',icon:'spark'})}${btn('addcand','Add candidate',{p:v.id,icon:'plus'})}${btn('upload','Upload CV',{p:v.id,cls:'p',icon:'upload'})}</div></div>
  <div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" class="${t===tab?'on':''}" data-a="vtab" data-p="${t}">${t[0].toUpperCase()+t.slice(1)}${t==='candidates'?` <span class="muted">${ap.length}</span>`:''}</button>`).join('')}</div>
  ${VT[tab](v,ap)}`};
 function vacSummary(v,ap){const nw=ap.filter(a=>a.stage==='NEW').length,fm=fbMissing().filter(i=>app(i.app).vac===v.id).length,st=ap.filter(a=>wdSince(a)>5).length;
@@ -184,7 +184,7 @@ VT.insights=(v,ap)=>{const src={};ap.forEach(a=>{const s=cand(a.cand).source;src
 function ivTable(list,compact){return`<div class="card tw"><table class="t"><thead><tr><th>Candidate</th>${compact?'':'<th>Vacancy</th>'}<th>Interviewer</th><th>Date</th><th>Time</th><th>Interview type</th><th>Status</th><th></th></tr></thead><tbody>
  ${list.map(i=>{const a=app(i.app),c=cand(a.cand);const s=i.status==='scheduled'?['Scheduled','pri']:i.feedback?['Feedback submitted','ok']:['Feedback missing','bad'];
  return`<tr><td><div class="who" style="cursor:pointer" data-a="cand" data-p="${c.id}" data-q="${a.id}">${av(c.name,'sm')}<b>${esc(c.name)}</b></div></td>${compact?'':`<td>${esc(vac(a.vac).title)}</td>`}<td>${esc(i.ivs.map(uname).join(', '))}</td><td class="nowrap">${dayLabel(i.at)}</td><td class="num">${fmtT(i.at)}</td><td>${i.type}${i.online?` <span class="muted small">${ic('video','s')}</span>`:''}</td><td><span class="badge ${s[1]}">${s[0]}</span></td>
- <td style="text-align:right" class="nowrap">${i.feedback?btn('viewfb','View feedback',{p:i.id,cls:'sm ghost'}):btn('fbform','Enter feedback',{p:i.id,cls:'sm'})}</td></tr>`}).join('')||`<tr><td colspan="8" class="empty">No interviews here.</td></tr>`}</tbody></table></div>`}
+ <td style="text-align:right" class="nowrap"><button class="btn sm ai" data-a="ivai" data-p="${i.id}" title="Ask Claudruit about this interview" aria-label="Ask Claudruit about this interview">${ic('spark','s')}</button> ${i.feedback?btn('viewfb','View feedback',{p:i.id,cls:'sm ghost'}):btn('fbform','Enter feedback',{p:i.id,cls:'sm'})}</td></tr>`}).join('')||`<tr><td colspan="8" class="empty">No interviews here.</td></tr>`}</tbody></table></div>`}
 VIEWS.interviews=()=>{const t=UI.ivTab;const up=S.interviews.filter(i=>i.status==='scheduled').sort((a,b)=>a.at-b.at),co=S.interviews.filter(i=>i.status==='completed').sort((a,b)=>b.at-a.at),fm=fbMissing();
  const l=t==='upcoming'?up:t==='completed'?co:fm;
  return`<div class="ph"><div><h1>Interviews</h1><p>${ivThisWeek().length} interviews this week</p></div><div class="row">${fm.length?btn('reqfb','Request missing feedback',{icon:'send'}):''}${btn('sched','Schedule interview',{cls:'p',icon:'plus'})}</div></div>

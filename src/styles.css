@@ -3,7 +3,7 @@ VOICE: calm, precise enterprise product — the recruiter's operating desk.
 IDEA: a case file: every AI statement carries its evidence and its source.
 PICTURE: the Morning Recruiter briefing and the evidence ledger are the hero objects.
 COLOUR and TYPE: deep indigo on slate neutrals; green/amber/grey only for evidence status. Inter.
-LAYOUT: fixed sidebar, top search bar, 12-col content, Copilot as a right slide-over.
+LAYOUT: fixed sidebar, top search bar, 12-col content, Claudruit as a right slide-over.
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#f5f6fa,#0d1117);--card:light-dark(#ffffff,#151b26);--card2:light-dark(#f8f9fc,#1a2130);
@@ -254,3 +254,21 @@ textarea.in{height:auto;min-height:90px;padding:9px 11px;resize:vertical;line-he
 @media(max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g-main{grid-template-columns:minmax(0,1fr)}.cpage{grid-template-columns:minmax(0,1fr)}.cpage>.card:last-child{display:none}}
 @media(max-width:900px){.app{grid-template-columns:64px minmax(0,1fr)}.side{padding:12px 8px}.brand div,.nav span,.nav .cnt,.me div{display:none}.brand{justify-content:center;padding:6px 0 16px}.nav button{justify-content:center}.content{padding:18px 16px 50px}.top{padding:10px 16px}.g3,.g2,.mr .items,.form{grid-template-columns:minmax(0,1fr)}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.ev,.evh{grid-template-columns:minmax(0,1fr)}.evh{display:none}.comp{grid-template-columns:minmax(0,1fr)}.search kbd{display:none}}
 @media(max-width:600px){.g4{grid-template-columns:minmax(0,1fr)}.ex{grid-template-columns:minmax(0,1fr)}}
+
+/* Claudruit */
+.clogo{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6366f1,#3730a3)}
+.clogo.sm{width:26px;height:26px;border-radius:8px}
+.cid{display:flex;gap:12px;align-items:flex-start}
+.cpctx{padding:8px 16px;border-bottom:1px solid var(--line);background:var(--card2)}
+.ctxchip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);font-weight:500}
+.ctxchip svg{color:var(--pri)}
+.arow{display:flex;gap:8px;align-items:flex-start}.arow .msg{flex:1}
+.msg.a .hd{font-weight:650;margin:12px 0 4px}
+.msg.a .evl{list-style:none;padding:0}.msg.a .evl li{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;margin:6px 0}
+.src{font-size:11.5px;color:var(--muted);margin-top:2px}
+.msg.a .nba{background:var(--pri-bg);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.cpact{margin-top:10px;gap:6px}
+.srcs{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:6px}
+.chip.src{cursor:pointer;font:inherit;font-size:11.5px;height:22px}.chip.src:hover{border-color:var(--pri);color:var(--pri)}
+.stg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.stg span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px;font-size:12px;color:var(--muted)}.stg b{color:var(--ink);margin-right:5px}
+.evc{padding:10px 12px;display:flex;flex-direction:column}
