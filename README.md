@@ -16,7 +16,7 @@ To host it on GitHub Pages: **Settings → Pages → Deploy from branch → `mai
 index.html        Built single-file app (open this)
 build.py          Inlines src/ into index.html
 src/
-  shell.html      Layout: sidebar, top bar, Copilot panel, modals
+  shell.html      Layout: sidebar, top bar, Claudruit panel, modals
   styles.css      Design system (indigo / slate, light + dark)
   data.js         Data model + fictional Belgian demo data
   logic.js        Evidence engine, next best action, CV parser, AI generators
