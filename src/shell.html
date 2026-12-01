@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecruitFlow AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>/*CSS*/</style></head><body>
+<div class="app">
+ <aside class="side" aria-label="Main navigation">
+  <div class="brand"><span class="logo">R</span><div><b>RecruitFlow AI</b><small>Recruitment OS</small></div></div>
+  <nav class="nav">
+   <button data-a="nav" data-p="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
+   <button data-a="nav" data-p="vacancies"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Vacancies</span></button>
+   <button data-a="nav" data-p="candidates"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span>Candidates</span></button>
+   <button data-a="nav" data-p="interviews"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Interviews</span></button>
+   <button data-a="nav" data-p="tasks"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/></svg><span>Tasks</span><b class="cnt" id="tcnt"></b></button>
+   <button data-a="nav" data-p="copilot" class="ai"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI Recruiter</span></button>
+   <button data-a="nav" data-p="reports"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Reports</span></button>
+  </nav>
+  <div class="grow"></div>
+  <nav class="nav">
+   <button data-a="nav" data-p="notifs"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg><span>Notifications</span></button>
+   <button data-a="nav" data-p="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span>Settings</span></button>
+  </nav>
+  <div class="me"><span class="av" style="background:#4f46e5">HY</span><div><b>Hamza Yassine</b><small>Recruiter</small></div></div>
+ </aside>
+ <div class="main">
+  <header class="top">
+   <div class="search"><svg class="i s" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gs" placeholder="Search candidates, vacancies, skills, cities…" autocomplete="off" aria-label="Global search"><kbd>/</kbd><div class="sres" id="sres"></div></div>
+   <span class="sp"></span>
+   <button class="btn ai" data-a="cpopen"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Copilot</button>
+   <button class="iconbtn" data-a="nav" data-p="notifs" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0"/></svg><span class="dot" id="ndot"></span></button>
+  </header>
+  <main class="content" id="view"></main>
+ </div>
+</div>
+<aside class="cp" id="cp" aria-label="RecruitFlow Copilot">
+ <div class="cph"><span class="logo" style="width:28px;height:28px"><svg class="i s" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span><div style="flex:1"><b>RecruitFlow Copilot</b><div class="small muted">Answers from your recruitment data</div></div><button class="btn sm ghost" data-a="cpclear">Clear</button><button class="iconbtn" data-a="cpclose" aria-label="Close Copilot"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+ <div class="cpb" id="cpb"></div>
+ <form class="cpf" data-form="ask"><input name="q" placeholder="Ask Copilot…" aria-label="Ask Copilot" autocomplete="off"><button class="btn p" type="submit" aria-label="Send"><svg class="i s" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg></button></form>
+</aside>
+<div class="ov" id="ov"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="login" style="position:fixed;inset:0;z-index:200;background:#0f1630;display:grid;place-items:center;padding:20px">
+ <div style="background:#fff;color:#0f172a;border-radius:16px;padding:36px;width:min(420px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)">
+  <div class="row"><span class="logo">R</span><b style="font-size:18px">RecruitFlow AI</b></div>
+  <h1 style="margin:22px 0 6px;font-size:22px">Welcome back</h1>
+  <p style="margin:0 0 22px;color:#64748b">From vacancy to hire, with AI doing the admin and recruiters making the decisions.</p>
+  <div class="field"><label style="color:#334155">Work email</label><input class="in" value="hamza.yassine@recruitflow.demo" readonly style="background:#f8fafc;color:#0f172a;border-color:#e2e8f0"></div>
+  <button class="btn p" style="width:100%;margin-top:14px;height:42px;background:#4338ca;color:#fff" data-a="login">Sign in with SSO</button>
+  <p style="font-size:12px;color:#94a3b8;margin:14px 0 0;text-align:center">Demo workspace · all candidate data is fictional</p>
+ </div></div>
+<script>{
+/*JS*/
+}</script>
+</body></html>
