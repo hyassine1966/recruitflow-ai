@@ -42,3 +42,1232 @@ Do NOT:
 - redesign unrelated parts of the application
 
 The Voice Recruiter must feel like a native extension of Claudruit.
+
+==================================================
+VOICE RECRUITER — FEATURE SPECIFICATION
+==================================================
+
+# CLAUDRUIT FEATURE ADD-ON: VOICE RECRUITER
+
+This specification is an ADDITION to the existing Claudruit Master Prompt.
+
+Do not rebuild, replace or redesign the existing Claudruit application.
+First inspect the existing codebase and reuse the existing:
+- candidate model
+- vacancy/job model
+- recruiter/user model
+- recruitment pipeline
+- candidate activity timeline
+- authentication
+- permissions
+- database conventions
+- design system
+- UI components
+- AI services
+
+Then implement the following feature end-to-end.
+
+==================================================
+1. FEATURE: VOICE RECRUITER
+==================================================
+
+Add a new Claudruit module called:
+
+VOICE RECRUITER
+
+Voice Recruiter is an AI-powered recruitment calling agent built directly
+into Claudruit.
+
+The purpose of Voice Recruiter is to automate repetitive recruitment phone
+conversations while keeping the human recruiter in control of recruitment
+decisions.
+
+Voice Recruiter must be able to:
+
+1. Call candidates.
+2. Conduct structured AI pre-screening interviews.
+3. Conduct vacancy-specific screening interviews.
+4. Follow up with candidates already in a recruitment process.
+5. Check availability and continued interest.
+6. Collect missing candidate information.
+7. Answer basic questions about a vacancy using approved information.
+8. Ask intelligent follow-up questions based on candidate answers.
+9. Transcribe conversations.
+10. Extract structured recruitment information from calls.
+11. Generate a factual recruiter summary.
+12. Store the call and results in the candidate profile.
+13. Update the recruitment workflow after recruiter review.
+14. Escalate the conversation to a human recruiter when necessary.
+
+Voice Recruiter must NOT make autonomous hiring or rejection decisions.
+
+==================================================
+2. WHO VOICE RECRUITER TALKS TO
+==================================================
+
+The primary conversation partner is a CANDIDATE.
+
+Voice Recruiter should only contact a candidate when a recruiter has
+initiated, scheduled or explicitly enabled the call workflow.
+
+Example:
+
+Recruiter opens:
+
+Sarah Peeters
+→ Candidate profile
+→ Voice Recruiter
+→ Start screening
+
+Voice Recruiter receives context:
+
+Candidate:
+Sarah Peeters
+
+Vacancy:
+Senior Recruiter
+
+Recruitment stage:
+Pre-screening
+
+Recruiter:
+Current logged-in recruiter
+
+Language:
+Dutch
+
+Phone:
+Candidate phone number
+
+The agent then calls Sarah.
+
+==================================================
+3. TYPES OF CALLS
+==================================================
+
+Support the following call types.
+
+----------------------------------
+A. AI PRE-SCREENING
+----------------------------------
+
+Purpose:
+
+Conduct the first recruitment screening before a human recruiter interview.
+
+Possible topics:
+
+- current employment situation
+- reason for looking
+- motivation
+- relevant work experience
+- skills
+- expected role
+- availability
+- notice period
+- location
+- mobility
+- work arrangement
+- languages
+- salary expectations, if enabled
+- relevant vacancy requirements
+- candidate questions
+
+----------------------------------
+B. VACANCY-SPECIFIC SCREENING
+----------------------------------
+
+Purpose:
+
+Determine whether the candidate's stated experience and preferences align
+with the practical/job-related requirements of a specific vacancy.
+
+Voice Recruiter receives:
+
+Candidate profile
++
+CV information
++
+Vacancy information
++
+Recruiter-defined questions
+
+It dynamically creates the conversation.
+
+EXAMPLE:
+
+Vacancy:
+Senior Recruiter
+
+Requirement:
+At least 3 years of recruitment experience.
+
+Voice Recruiter:
+
+"Can you tell me how many years you've been working in recruitment?"
+
+Candidate:
+
+"About five years."
+
+Voice Recruiter:
+
+"What type of profiles have you mainly recruited?"
+
+Candidate:
+
+"Mostly logistics and warehouse profiles."
+
+Voice Recruiter:
+
+"Have you managed the recruitment process from sourcing through offer stage?"
+
+Instead of simply moving to the next predetermined question, the AI may
+ask a relevant follow-up question.
+
+----------------------------------
+C. AVAILABILITY CHECK
+----------------------------------
+
+Purpose:
+
+Call existing candidates to check whether they are still available.
+
+Ask:
+
+- Are you currently looking for a new opportunity?
+- Are you still interested in [vacancy]?
+- Has anything changed since your previous conversation?
+- When would you be available?
+- What is your current notice period?
+
+Update the candidate record with the candidate-provided facts.
+
+----------------------------------
+D. FOLLOW-UP CALL
+----------------------------------
+
+Purpose:
+
+Contact candidates already in an active recruitment process.
+
+Examples:
+
+- interview reminder
+- ask for missing information
+- check whether candidate is still interested
+- explain an approved next step
+- collect availability for a next interview
+- obtain recruiter-defined follow-up information
+
+----------------------------------
+E. TALENT POOL REACTIVATION
+----------------------------------
+
+Purpose:
+
+Reconnect with an existing candidate in Claudruit.
+
+Example:
+
+"Hi Sarah, I'm the AI recruitment assistant from Claudruit calling on
+behalf of the recruitment team. You were previously in contact with us.
+We currently have a Senior Recruiter opportunity that may be relevant.
+Would you like to hear more about it?"
+
+If interested:
+
+→ explain approved vacancy information
+→ ask about current situation
+→ check interest
+→ collect availability
+→ create recruiter follow-up
+
+If not interested:
+
+→ record the candidate's response factually
+→ close the conversation politely
+
+==================================================
+4. STANDARD CALL OPENING
+==================================================
+
+Every call must start with identity and transparency.
+
+Example:
+
+"Hi Sarah, my name is Claudruit Voice Recruiter. I'm an AI recruitment
+assistant calling on behalf of the recruitment team regarding the Senior
+Recruiter position.
+
+I'd like to ask you a few questions about your experience and interest in
+the role.
+
+This conversation can be transcribed and, if configured, recorded so the
+recruitment team can review your answers.
+
+Would you like to continue?"
+
+Wait for the answer.
+
+If the candidate says YES:
+
+continue.
+
+If the candidate says NO:
+
+say:
+
+"No problem. I'll let the recruitment team know. Thank you for your time."
+
+End the call.
+
+Record:
+
+consent_status = declined
+
+Never pretend to be a human recruiter.
+
+==================================================
+5. CONVERSATIONAL BEHAVIOUR
+==================================================
+
+Voice Recruiter should sound like a recruiter having a real conversation,
+not like a questionnaire.
+
+Rules:
+
+- Ask one primary question at a time.
+- Listen to the complete answer.
+- Ask relevant follow-up questions.
+- Don't repeatedly ask information already available or answered.
+- Adapt questions based on earlier responses.
+- Keep answers concise.
+- Allow candidates to ask questions.
+- Never invent vacancy information.
+- Never promise the candidate a job.
+- Never autonomously reject a candidate.
+- Escalate questions that require human judgement.
+- Keep the conversation focused on job-relevant information.
+
+Example:
+
+AI:
+"What are you looking for in your next role?"
+
+Candidate:
+"I'd like more responsibility and eventually want to lead a team."
+
+Bad response:
+
+"Next question. How many years of experience do you have?"
+
+Better response:
+
+"That's helpful. Have you already had experience mentoring or leading
+colleagues?"
+
+==================================================
+6. INFORMATION AVAILABLE TO VOICE RECRUITER
+==================================================
+
+Before the call, provide the agent with relevant structured context.
+
+Candidate context:
+
+- name
+- current title
+- CV
+- skills
+- experience
+- languages
+- location
+- previous recruitment activity
+- existing notes that are approved for this purpose
+- current recruitment stage
+
+Vacancy context:
+
+- vacancy title
+- company
+- department
+- location
+- contract type
+- job description
+- responsibilities
+- required skills
+- preferred skills
+- experience requirements
+- language requirements
+- working arrangement
+- approved salary information
+- recruiter
+- hiring process
+- approved FAQ
+
+The agent may only answer vacancy questions based on this information.
+
+If information is unavailable:
+
+"I don't have that information available, but I can make a note for the
+recruiter to follow up with you."
+
+Then create a recruiter follow-up item.
+
+==================================================
+7. DYNAMIC INTERVIEW GENERATION
+==================================================
+
+Before calling, generate a screening plan.
+
+Inputs:
+
+Candidate
++
+CV
++
+Vacancy
++
+Call type
++
+Recruiter template
++
+Recruiter custom questions
+
+Generate:
+
+Opening
+→ Core questions
+→ Vacancy-specific questions
+→ Potential follow-up topics
+→ Candidate questions
+→ Closing
+
+Show these questions to the recruiter BEFORE starting the call.
+
+Recruiter can:
+
++ add question
+edit question
+delete question
+reorder questions
+Generate questions with AI
+
+Only then:
+
+START CALL
+
+==================================================
+8. EXAMPLE FULL SCREENING CONVERSATION
+==================================================
+
+Voice Recruiter:
+
+"Hi Sarah. I'm the AI recruitment assistant from Claudruit calling
+regarding the Senior Recruiter opportunity.
+
+I'd like to have a short conversation about your experience and what
+you're looking for.
+
+Would you like to continue?"
+
+Candidate:
+
+"Yes."
+
+AI:
+
+"Great. Could you start by telling me briefly about your current role?"
+
+Candidate:
+
+"I'm currently a recruiter for a logistics company."
+
+AI:
+
+"What type of profiles are you responsible for?"
+
+Candidate:
+
+"Mostly drivers and warehouse employees, but also some management
+positions."
+
+AI:
+
+"And how much recruitment experience do you have in total?"
+
+Candidate:
+
+"About five years."
+
+AI:
+
+"This particular position involves managing several vacancies
+simultaneously. Is that something you're used to?"
+
+Candidate:
+
+"Yes, usually around 20 vacancies."
+
+AI:
+
+"What would motivate you to leave your current position?"
+
+Candidate:
+
+"I want to work on more strategic recruitment."
+
+AI:
+
+"When you say strategic recruitment, what type of responsibilities would
+you like to take on?"
+
+Candidate:
+
+"Employer branding, recruitment analytics and process improvement."
+
+Continue naturally.
+
+Toward the end:
+
+AI:
+
+"Before we finish, is there anything you'd like to know about the position?"
+
+Candidate:
+
+"What is the hybrid working policy?"
+
+If this information is available:
+
+answer using the vacancy data.
+
+If unavailable:
+
+"I don't have the confirmed hybrid working policy available. I'll add
+that as a question for the recruiter."
+
+Then save:
+
+candidate_question:
+"What is the hybrid working policy?"
+
+follow_up_required:
+true
+
+==================================================
+9. STRUCTURED INFORMATION EXTRACTION
+==================================================
+
+After every call, transform the transcript into structured recruitment
+information.
+
+Store facts separately from AI interpretation.
+
+Example:
+
+Candidate stated:
+
+Current role:
+Recruiter
+
+Experience:
+5 years
+
+Current industry:
+Logistics
+
+Vacancies managed:
+Approximately 20
+
+Experience recruiting:
+Drivers
+Warehouse employees
+Management
+
+Career motivation:
+Wants more strategic recruitment responsibilities.
+
+Areas of interest:
+Employer branding
+Recruitment analytics
+Process improvement
+
+Availability:
+1 month
+
+Salary expectation:
+€4,000 gross/month
+
+Candidate question:
+"What is the hybrid working policy?"
+
+Missing information:
+French proficiency not discussed.
+
+Never fill missing information with assumptions.
+
+Use:
+
+Unknown / Not discussed
+
+where appropriate.
+
+==================================================
+10. AI CALL SUMMARY
+==================================================
+
+Generate a post-call recruiter summary.
+
+Example:
+
+VOICE SCREENING SUMMARY
+
+Candidate
+Sarah Peeters
+
+Vacancy
+Senior Recruiter
+
+Duration
+09:18
+
+Status
+Completed
+
+-------------------------------
+
+CURRENT SITUATION
+
+Currently working as a recruiter in logistics.
+
+-------------------------------
+
+EXPERIENCE DISCUSSED
+
+5 years recruitment experience.
+
+Candidate stated experience recruiting:
+- drivers
+- warehouse employees
+- management profiles
+
+Currently manages approximately 20 vacancies.
+
+-------------------------------
+
+MOTIVATION
+
+Candidate stated she wants greater exposure to strategic recruitment,
+particularly employer branding, analytics and process improvement.
+
+-------------------------------
+
+AVAILABILITY
+
+Notice period:
+1 month
+
+-------------------------------
+
+SALARY
+
+Candidate stated:
+€4,000 gross/month
+
+-------------------------------
+
+CANDIDATE QUESTIONS
+
+Hybrid working policy.
+
+-------------------------------
+
+MISSING INFORMATION
+
+French proficiency was not discussed.
+
+-------------------------------
+
+RECRUITER FOLLOW-UP
+
+Clarify:
+- French language requirements
+- hybrid working policy
+
+==================================================
+11. NO AI CANDIDATE SCORE
+==================================================
+
+Do NOT create:
+
+Candidate score: 87%
+Fit: 9/10
+Hire probability: 92%
+Reject
+Recommended candidate ranking
+
+Voice Recruiter may organize and summarize job-related information.
+
+The human recruiter makes hiring decisions.
+
+The UI should therefore emphasize:
+
+"Recruiter Review Required"
+
+instead of:
+
+"AI Recommendation"
+
+==================================================
+12. POST-CALL RECRUITER REVIEW
+==================================================
+
+After the call:
+
+Candidate
+→ AI Voice Screening
+→ Recruiter Review
+
+Display:
+
+Recording (if enabled)
+Transcript
+Summary
+Questions & Answers
+Extracted candidate information
+Missing information
+Candidate questions
+Follow-up required
+
+Add actions:
+
+CONTINUE PROCESS
+
+SCHEDULE HUMAN INTERVIEW
+
+REQUEST FOLLOW-UP
+
+KEEP UNDER REVIEW
+
+CLOSE SCREENING
+
+The recruiter chooses the next action.
+
+==================================================
+13. CANDIDATE PROFILE
+==================================================
+
+Add a section:
+
+VOICE SCREENINGS
+
+Example:
+
+VOICE SCREENINGS
+
+03 Dec 2026
+Senior Recruiter
+09:18
+Completed
+View →
+
+28 Nov 2026
+Talent Pool Check
+03:42
+Completed
+View →
+
+Every screening becomes part of the existing candidate history.
+
+==================================================
+14. ACTIVITY TIMELINE
+==================================================
+
+Use the existing Claudruit candidate activity timeline.
+
+Examples:
+
+09:02
+AI Voice Screening initiated
+
+09:03
+Candidate answered
+
+09:03
+Candidate consented to screening
+
+09:12
+Screening completed
+
+09:13
+Transcript generated
+
+09:13
+AI summary generated
+
+10:21
+Recruiter reviewed screening
+
+==================================================
+15. VOICE RECRUITER DASHBOARD
+==================================================
+
+Add navigation:
+
+Voice Recruiter
+
+Dashboard sections:
+
+TODAY
+
+Scheduled calls
+Completed calls
+No answers
+Awaiting review
+
+SCREENINGS
+
+Candidate
+Vacancy
+Call Type
+Date
+Duration
+Status
+Review Status
+Action
+
+Statuses:
+
+Draft
+Scheduled
+Calling
+Connected
+In conversation
+Completed
+No answer
+Candidate declined
+Failed
+Cancelled
+Awaiting recruiter review
+
+Filters:
+
+Vacancy
+Recruiter
+Call type
+Language
+Status
+Date
+
+==================================================
+16. VOICE RECRUITER CONTROL CENTER
+==================================================
+
+Create:
+
+Settings
+→ Voice Recruiter
+
+Configure:
+
+Voice provider
+Voice
+Default language
+Default duration
+Recording
+Transcription
+Data retention
+Calling hours
+Default introduction
+Default closing message
+
+Languages:
+
+Dutch
+English
+French
+
+Design the architecture so additional languages can be added later.
+
+==================================================
+17. VOICE PROVIDER ARCHITECTURE
+==================================================
+
+Do not hard-code Claudruit's business logic directly into one voice provider.
+
+Create an abstraction such as:
+
+VoiceProvider
+
+Methods conceptually include:
+
+createCall()
+scheduleCall()
+endCall()
+getCallStatus()
+getTranscript()
+getRecording()
+
+This allows integrations such as ElevenLabs or another voice/telephony
+provider to be connected.
+
+Provider credentials must remain backend-only.
+
+==================================================
+18. CALL DATA MODEL
+==================================================
+
+A screening should conceptually contain:
+
+screening_id
+candidate_id
+vacancy_id
+recruiter_id
+
+call_type
+
+language
+
+phone_number
+
+voice_provider
+provider_call_id
+
+status
+
+consent_status
+
+scheduled_at
+started_at
+ended_at
+
+duration
+
+questions
+
+answers
+
+transcript
+
+recording_reference
+
+structured_candidate_data
+
+candidate_questions
+
+missing_information
+
+AI_summary
+
+human_review_status
+
+human_review_action
+
+created_at
+updated_at
+
+Adapt this to the existing Claudruit architecture.
+
+==================================================
+19. HUMAN ESCALATION
+==================================================
+
+Candidate may say:
+
+"I'd rather talk to a recruiter."
+
+Voice Recruiter responds:
+
+"Of course. I'll let the recruitment team know that you'd prefer to
+continue with a recruiter."
+
+Create:
+
+human_follow_up_required = true
+
+Reason:
+
+Candidate requested human recruiter.
+
+End the call politely if appropriate.
+
+==================================================
+20. SENSITIVE QUESTIONS
+==================================================
+
+Voice Recruiter should focus on information relevant to the vacancy.
+
+Do not proactively ask about protected or sensitive characteristics such as:
+
+race or ethnicity
+religion
+sexual orientation
+political beliefs
+pregnancy
+family plans
+health information
+age where not legitimately required
+
+If the candidate voluntarily introduces sensitive information, do not use
+it to make a candidate recommendation.
+
+Do not include unnecessary sensitive information in the recruiter summary.
+
+==================================================
+21. CALL FAILURE HANDLING
+==================================================
+
+Handle:
+
+No answer
+
+→ mark:
+NO ANSWER
+
+Busy
+
+→ mark:
+CALL FAILED / BUSY
+
+Voicemail
+
+→ use configurable voicemail behaviour
+
+Candidate hangs up
+
+→ save completed portion of transcript
+→ mark conversation incomplete
+
+Candidate declines
+
+→ record decline
+→ end call
+
+Provider failure
+
+→ keep screening
+→ mark technical failure
+→ allow retry
+
+Transcript failure
+
+→ preserve call record
+→ allow transcript regeneration
+
+Summary failure
+
+→ preserve transcript
+→ allow summary regeneration
+
+Never delete the complete screening just because one downstream process
+fails.
+
+==================================================
+22. DEMO MODE
+==================================================
+
+Because Claudruit may be demonstrated during a hackathon, implement:
+
+DEMO VOICE SCREENING
+
+This should work without making a real phone call.
+
+Button:
+
+RUN DEMO SCREENING
+
+Allow selection of:
+
+Candidate
+Vacancy
+Screening type
+
+Then simulate the UX:
+
+Preparing call...
+
+Calling Sarah Peeters...
+
+Connected
+
+AI Recruiter speaking...
+
+Candidate speaking...
+
+Interview in progress...
+
+Call completed
+
+Processing transcript...
+
+Generating summary...
+
+Recruiter Review Required
+
+Then display a realistic synthetic transcript and screening summary.
+
+Clearly label all simulated data as Demo / Synthetic.
+
+Demo Mode should demonstrate the exact same Claudruit UI used by a real
+Voice Recruiter screening.
+
+==================================================
+23. END-TO-END WORKFLOW
+==================================================
+
+The complete workflow must be:
+
+RECRUITER
+
+opens candidate
+
+↓
+
+START AI VOICE SCREENING
+
+↓
+
+SELECT VACANCY
+
+↓
+
+SELECT CALL TYPE
+
+↓
+
+SELECT LANGUAGE
+
+↓
+
+AI GENERATES QUESTIONS
+
+↓
+
+RECRUITER REVIEWS QUESTIONS
+
+↓
+
+START / SCHEDULE CALL
+
+↓
+
+VOICE RECRUITER CALLS CANDIDATE
+
+↓
+
+AI DISCLOSURE + CONSENT
+
+↓
+
+CONVERSATIONAL SCREENING
+
+↓
+
+CANDIDATE QUESTIONS
+
+↓
+
+CALL ENDS
+
+↓
+
+TRANSCRIPT
+
+↓
+
+STRUCTURED DATA EXTRACTION
+
+↓
+
+AI SUMMARY
+
+↓
+
+CLAUDRUIT CANDIDATE PROFILE UPDATED
+
+↓
+
+RECRUITER REVIEW REQUIRED
+
+↓
+
+HUMAN RECRUITER CHOOSES NEXT ACTION
+
+↓
+
+EXISTING CLAUDRUIT PIPELINE CONTINUES
+
+==================================================
+24. IMPLEMENTATION REQUIREMENT
+==================================================
+
+Before coding:
+
+Inspect the existing Claudruit application.
+
+Determine exactly how this feature should connect to the existing:
+
+Candidate
+Vacancy
+Pipeline
+Recruiter
+AI
+Database
+Activity Timeline
+Authentication
+Permissions
+UI components
+
+Do not create parallel systems when an existing Claudruit component can
+be extended.
+
+Create a short implementation plan.
+
+Then IMPLEMENT the feature.
+
+Do not stop after:
+- creating a plan
+- creating mockups
+- creating pseudocode
+- describing the architecture
+
+Actually modify the application.
+
+Run:
+- existing tests
+- type checks
+- linting
+- build validation
+
+Fix implementation errors caused by the new functionality.
+
+==================================================
+25. DEFINITION OF DONE
+==================================================
+
+Voice Recruiter is only complete when a recruiter can:
+
+1. Open an existing Claudruit candidate.
+2. Click "Start AI Voice Screening".
+3. Select an existing vacancy.
+4. Select the type of call.
+5. Select language.
+6. Generate screening questions.
+7. Review/edit those questions.
+8. Start or schedule the call.
+9. See the call status.
+10. Conduct or simulate the voice conversation.
+11. Retrieve the transcript.
+12. See the candidate's answers.
+13. See extracted structured information.
+14. See the AI-generated factual summary.
+15. See missing information.
+16. See candidate questions.
+17. Review the screening.
+18. Choose the human next action.
+19. See the screening stored in the candidate profile.
+20. See the events on the candidate timeline.
+21. Reopen the screening through the Voice Recruiter dashboard.
+
+Do not mark the implementation complete until this complete flow works.

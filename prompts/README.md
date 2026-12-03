@@ -25,7 +25,7 @@ CLAUDRUIT
 | # | File | Status |
 |---|------|--------|
 | 01 | `01_MASTER_PROMPT_Core_recruitment_platform.txt` | Complete |
-| 02 | `02_FEATURE_PROMPT_Voice_Recruiter.txt` | Integration rules written; feature specification still to add |
+| 02 | `02_FEATURE_PROMPT_Voice_Recruiter.txt` | Complete |
 | 03 | `03_FEATURE_PROMPT_AI_sourcing.txt` | Not yet written |
 | 04 | `04_FEATURE_PROMPT_Candidate_matching.txt` | Not yet written |
 | 05 | `05_FEATURE_PROMPT_Claudruit.txt` | Not yet written |
