@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RecruitFlow AI</title>
+<title>Claudruit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>/*
 VOICE: calm, precise enterprise product — the recruiter's operating desk.
@@ -279,7 +279,7 @@ textarea.in{height:auto;min-height:90px;padding:9px 11px;resize:vertical;line-he
 </style></head><body>
 <div class="app">
  <aside class="side" aria-label="Main navigation">
-  <div class="brand"><span class="logo">R</span><div><b>RecruitFlow AI</b><small>Recruitment OS</small></div></div>
+  <div class="brand"><span class="logo">C</span><div><b>Claudruit</b><small>AI-native recruitment</small></div></div>
   <nav class="nav">
    <button data-a="nav" data-p="home"><svg class="i" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
    <button data-a="nav" data-p="vacancies"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Vacancies</span></button>
@@ -316,10 +316,10 @@ textarea.in{height:auto;min-height:90px;padding:9px 11px;resize:vertical;line-he
 <div class="toast" id="toast" role="status"></div>
 <div id="login" style="position:fixed;inset:0;z-index:200;background:#0f1630;display:grid;place-items:center;padding:20px">
  <div style="background:#fff;color:#0f172a;border-radius:16px;padding:36px;width:min(420px,100%);box-shadow:0 30px 80px rgba(0,0,0,.4)">
-  <div class="row"><span class="logo">R</span><b style="font-size:18px">RecruitFlow AI</b></div>
+  <div class="row"><span class="logo">C</span><b style="font-size:18px">Claudruit</b></div>
   <h1 style="margin:22px 0 6px;font-size:22px">Welcome back</h1>
   <p style="margin:0 0 22px;color:#64748b">From vacancy to hire, with AI doing the admin and recruiters making the decisions.</p>
-  <div class="field"><label style="color:#334155">Work email</label><input class="in" value="hamza.yassine@recruitflow.demo" readonly style="background:#f8fafc;color:#0f172a;border-color:#e2e8f0"></div>
+  <div class="field"><label style="color:#334155">Work email</label><input class="in" value="hamza.yassine@claudruit.demo" readonly style="background:#f8fafc;color:#0f172a;border-color:#e2e8f0"></div>
   <button class="btn p" style="width:100%;margin-top:14px;height:42px;background:#4338ca;color:#fff" data-a="login">Sign in with SSO</button>
   <p style="font-size:12px;color:#94a3b8;margin:14px 0 0;text-align:center">Demo workspace · all candidate data is fictional</p>
  </div></div>
@@ -354,7 +354,7 @@ const S={users:[],vacancies:[],candidates:[],applications:[],interviews:[],feedb
 const nid=p=>p+(++S.seq);
 
 S.users=[
-{id:'u1',name:'Hamza Yassine',role:'Recruiter',email:'hamza.yassine@recruitflow.demo'},
+{id:'u1',name:'Hamza Yassine',role:'Recruiter',email:'hamza.yassine@claudruit.demo'},
 {id:'u2',name:'Sarah De Smet',role:'Hiring Manager · Digital HR'},
 {id:'u3',name:'Pieter Wouters',role:'Head of Talent Acquisition'},
 {id:'u4',name:'Katrien Maes',role:'HR Director'},
@@ -1180,7 +1180,7 @@ function drawCharts(){const s=document.getElementById('ttf');if(!s)return;const 
 /* ---------- Copilot page, notifications, settings, search ---------- */
 const SUGS=['Who needs my attention today?','Prepare my interview with Emma Janssens.','Which candidates have been waiting more than 5 days?','Summarize the AI Consultant HR recruitment process.','What information is missing for Emma?','Which interviews are missing feedback?','Show me candidates with evidence of Workday experience.'];
 VIEWS.copilot=()=>`<div class="ph"><div><h1>Claudruit</h1><p>Your AI recruiter. Claudruit provides the intelligence. The recruiter makes the decision.</p></div></div>
- <div class="cpage"><div class="card"><div class="cph"><span class="clogo">${ic('spark')}</span><div style="flex:1"><b>Claudruit</b><div class="small muted">AI Recruiter · answers from RecruitFlow data with sources</div></div>${btn('cpclear','Clear conversation',{cls:'sm ghost',icon:'x'})}</div><div class="cpctx" id="cpctx2"></div><div class="cpb" id="cpb2"></div>
+ <div class="cpage"><div class="card"><div class="cph"><span class="clogo">${ic('spark')}</span><div style="flex:1"><b>Claudruit</b><div class="small muted">AI Recruiter · answers from Claudruit data with sources</div></div>${btn('cpclear','Clear conversation',{cls:'sm ghost',icon:'x'})}</div><div class="cpctx" id="cpctx2"></div><div class="cpb" id="cpb2"></div>
  <form class="cpf" data-form="ask"><input name="q" placeholder="Ask Claudruit about candidates, vacancies, interviews, tasks…" aria-label="Ask Claudruit" autocomplete="off"><button class="btn p" type="submit" aria-label="Send">${ic('send','s')}</button></form></div>
  <div class="card pad" style="overflow:auto"><h3>Suggested prompts</h3><div class="sugs" style="margin-top:10px">${SUGS.map(s=>`<button class="sug" data-a="ask" data-p="${esc(s)}">${ic('spark','s')}${esc(s)}</button>`).join('')}</div>
  <div class="hr"></div><h4>How Claudruit labels information</h4><div class="col" style="gap:6px;margin-top:8px">${[['confirmed','Recorded by a recruiter or interviewer'],['found','Explicitly documented in CV or feedback'],['partial','Documented, but not fully meeting the requirement'],['notfound','Not in the CV or recruiter records'],['none','Profile is documented, requirement not mentioned'],['unknown','Cannot be judged from available data']].map(([k,t])=>`<div class="small">${sb(k)} <span class="muted">${t}</span></div>`).join('')}</div>
@@ -1199,7 +1199,7 @@ VIEWS.search=()=>{const r=searchAll(RT.q||'');return`<div class="ph"><div><h1>Se
 
 /* ================= CLAUDRUIT — AI RECRUITER =================
    "Claudruit provides the intelligence. The recruiter makes the decision."
-   Deterministic retrieval over RecruitFlow data. Every answer cites its sources. */
+   Deterministic retrieval over Claudruit data. Every answer cites its sources. */
 const CS={confirmed:['Confirmed','pri'],found:['Evidence found','ok'],partial:['Partial evidence','warn'],notfound:['Information not found',''],none:['No evidence found',''],unknown:['Unknown','unk']};
 const sb=k=>`<span class="badge ${CS[k][1]}">${CS[k][0]}</span>`;
 const confSrc=(c,k)=>c[k]?(c.confirmed?.[k]||'Candidate record'):null;
@@ -1280,7 +1280,7 @@ function answer(q){const l=q.toLowerCase();const x=ctx();const named=findCand(q)
   return`<p>I can't decide who should be hired or rejected, and I don't rank candidates with an overall score. <b>Claudruit provides the intelligence. You make the decision.</b></p><p>Here is the evidence per explicit must-have requirement for candidates in the interview stages of <b>${esc(vv.title)}</b>:</p>
   <div class="mini tw"><table class="t small"><thead><tr><th>Candidate</th>${vv.must.map((r,i)=>`<th title="${esc(r)}">M${i+1}</th>`).join('')}<th>Stage</th></tr></thead><tbody>${ap.map(a=>{const cc=cand(a.cand);return`<tr class="click" data-a="cand" data-p="${cc.id}" data-q="${a.id}"><td>${esc(cc.name)}</td>${mustRows(cc,a).map(r=>`<td><span class="edots"><i class="${r.status==='found'?'f':r.status==='partial'?'p':'n'}"></i></span></td>`).join('')}<td>${STAGE_L[a.stage]}</td></tr>`}).join('')}</tbody></table></div>
   <p class="small muted">${vv.must.map((r,i)=>`M${i+1}: ${esc(r)}`).join(' · ')}</p><p><b>Recruiter review recommended.</b> Open a profile to see the evidence behind each status.</p>${sources([srcVac(vv),['CV evidence per candidate'],['Interview feedback records']])}`}
- if(unknownName&&wantsCand)return`<p>I couldn't find a candidate named <b>${esc(unknownName)}</b> in RecruitFlow. Check the spelling or search for them — I won't prepare anything from information that isn't there.</p>${actions([btn('sall','Search “'+esc(unknownName)+'”',{p:unknownName,cls:'sm',icon:'search'})])}`;
+ if(unknownName&&wantsCand)return`<p>I couldn't find a candidate named <b>${esc(unknownName)}</b> in Claudruit. Check the spelling or search for them — I won't prepare anything from information that isn't there.</p>${actions([btn('sall','Search “'+esc(unknownName)+'”',{p:unknownName,cls:'sm',icon:'search'})])}`;
  if(/(interviews?.*(missing|without|no|lack\w*) feedback|feedback (is |still )?missing|missing feedback|need feedback)/.test(l)){const f=fbMissing();
   return`<p>${f.length?`${f.length} completed interview${f.length===1?' is':'s are'} missing feedback:`:'Every completed interview has feedback.'}</p>${f.length?mini(f.map(i=>{const a=app(i.app),cc=cand(a.cand);return`<div class="li" style="align-items:flex-start"><div style="flex:1;cursor:pointer" data-a="cand" data-p="${cc.id}" data-q="${a.id}"><b>${esc(cc.name)}</b> <span class="small muted">· ${esc(vac(a.vac).title)}</span><div class="small">${i.type} · ${dayLabel(i.at)} ${fmtT(i.at)}</div><div class="small muted">Interviewer: ${esc(i.ivs.map(uname).join(', '))}${i.reminded?` · reminded ${rel(i.reminded)}`:''}</div></div>${btn('fbform','Enter',{p:i.id,cls:'sm ghost'})}</div>`})):''}
   ${f.length?actions([btn('reqfb','Request feedback',{cls:'sm p',icon:'send'}),btn('ivgo','Open Interviews',{p:'missing',cls:'sm'})]):''}${sources([['Interview records','ivgo','missing'],['Interview feedback records']],'status “completed” without a feedback record')}`}
@@ -1338,7 +1338,7 @@ function suggestions(){const x=ctx();const s=[];
  return[...s,...SUGS].filter((y,i,a)=>a.indexOf(y)===i).slice(0,x.kind==='none'?7:8)}
 function ask(q){q=String(q||'').trim();if(!q)return;openCopilot();S.chat.push({r:'u',h:esc(q)});S.chat.push({r:'t'});renderChat();
  setTimeout(()=>{S.chat.pop();let h;try{h=answer(q)}catch(e){console.error(e);h='<p>Sorry — I could not process that question.</p>'}S.chat.push({r:'a',h});renderChat()},700+Math.random()*400)}
-function chatHTML(){if(!S.chat.length)return`<div class="cid"><span class="clogo">${ic('spark')}</span><div><b>Hi ${esc(uname(ME).split(' ')[0])}, I'm Claudruit.</b><div class="small muted">Your AI recruiter inside RecruitFlow. I retrieve, summarise and organise recruitment data, and always show my sources.</div></div></div>
+function chatHTML(){if(!S.chat.length)return`<div class="cid"><span class="clogo">${ic('spark')}</span><div><b>Hi ${esc(uname(ME).split(' ')[0])}, I'm Claudruit.</b><div class="small muted">Your AI recruiter inside Claudruit. I retrieve, summarise and organise recruitment data, and always show my sources.</div></div></div>
  <div class="guard" style="margin:0">Claudruit provides the intelligence. The recruiter makes the decision.</div>
  <div class="small muted" style="font-weight:600">Suggested prompts</div><div class="sugs">${suggestions().map(s=>`<button class="sug" data-a="ask" data-p="${esc(s)}">${ic('spark','s')}${esc(s)}</button>`).join('')}</div>`;
  return S.chat.map(m=>m.r==='t'?`<div class="msg a"><div class="row" style="gap:10px"><span class="typing" style="padding:0"><i></i><i></i><i></i></span><span class="small muted">Claudruit is reviewing recruitment data…</span></div></div>`:m.r==='a'?`<div class="arow"><span class="clogo sm">${ic('spark','s')}</span><div class="msg a">${m.h}</div></div>`:`<div class="msg u">${m.h}</div>`).join('')}
@@ -1373,7 +1373,7 @@ function mMove(aid){const a=app(aid),c=cand(a.cand);
  modal('Move stage',`<p style="margin-top:0">${esc(c.name)} · ${esc(vac(a.vac).title)} · currently <b>${STAGE_L[a.stage]}</b></p>
  <div class="field"><label for="mv_s">New stage</label><select class="in" id="mv_s">${STAGES.map(s=>`<option value="${s}" ${s===a.stage?'disabled':''} ${STAGES.indexOf(s)===STAGES.indexOf(a.stage)+1?'selected':''}>${STAGE_L[s]}</option>`).join('')}</select></div>
  <div class="field" style="margin-top:12px"><label for="mv_n">Decision note (optional)</label><textarea class="in" id="mv_n" placeholder="Why are you moving this candidate?"></textarea></div>
- <div class="guard">${ic('shield','s')} You decide the next stage. RecruitFlow AI never moves candidates automatically.</div>`,
+ <div class="guard">${ic('shield','s')} You decide the next stage. Claudruit never moves candidates automatically.</div>`,
  `${btn('mclose','Cancel')}${btn('mvok','Move candidate',{p:aid,cls:'p'})}`)}
 function mNote(cid,aid){modal('Add note',`<div class="field"><label for="nt_t">Note about ${esc(cand(cid).name)}</label><textarea class="in" id="nt_t" rows="5" placeholder="Visible to the hiring team"></textarea></div>`,`${btn('mclose','Cancel')}${btn('ntok','Save note',{p:cid,q:aid,cls:'p'})}`)}
 function addNote(cid,aid,text){if(!text.trim())return toast('Write a note first');S.notes.push({id:nid('n'),cand:cid,app:aid||null,at:Date.now(),by:ME,text:text.trim()});log(`Note added — ${cand(cid).name}`,{cand:cid,app:aid||null,vac:aid?app(aid).vac:null,type:'note'});toast('Note added')}
@@ -1436,7 +1436,7 @@ function mReject(aid){const a=app(aid),c=cand(a.cand);
  <div class="field"><label for="rj_r">Reason (required)</label><select class="in" id="rj_r"><option value="">Select a reason…</option>${['Does not meet a must-have requirement','Candidate withdrew','Another candidate selected','Position closed or on hold','Other'].map(r=>`<option>${r}</option>`).join('')}</select></div>
  <div class="field" style="margin-top:12px"><label for="rj_n">Internal note</label><textarea class="in" id="rj_n" placeholder="Which job-related evidence supports this decision?"></textarea></div>
  <label class="row small" style="margin-top:12px"><input type="checkbox" id="rj_m" checked> Send a respectful rejection email (simulated)</label>
- <div class="guard">${ic('shield','s')} This is your decision. RecruitFlow AI never rejects candidates automatically and does not suggest rejections.</div>`,`${btn('mclose','Cancel')}${btn('rjok','Reject candidate',{p:aid,cls:'p'})}`)}
+ <div class="guard">${ic('shield','s')} This is your decision. Claudruit never rejects candidates automatically and does not suggest rejections.</div>`,`${btn('mclose','Cancel')}${btn('rjok','Reject candidate',{p:aid,cls:'p'})}`)}
 function mTask(pre={}){modal('Create task',`<div class="form"><div class="field full"><label for="tk_t">Task</label><input class="in" id="tk_t" value="${esc(pre.title||'')}" placeholder="e.g. Follow up with Emma"></div>
  <div class="field"><label for="tk_c">Related candidate</label><select class="in" id="tk_c"><option value="">—</option>${S.candidates.filter(c=>appsOfCand(c.id).some(a=>a.status==='active')).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${pre.cand===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
  <div class="field"><label for="tk_v">Related vacancy</label><select class="in" id="tk_v"><option value="">—</option>${S.vacancies.map(v=>`<option value="${v.id}" ${pre.vac===v.id?'selected':''}>${esc(v.title)}</option>`).join('')}</select></div>
@@ -1445,7 +1445,7 @@ function mTask(pre={}){modal('Create task',`<div class="form"><div class="field 
 function mReqFb(){const l=fbMissing();
  modal('Request interview feedback',`<p class="muted" style="margin-top:0">${l.length} completed interview${l.length===1?'':'s'} without feedback. A reminder is sent to each interviewer (simulated).</p>
  <div class="card list">${l.map(i=>{const c=cand(app(i.app).cand);return`<div class="li"><div style="flex:1"><b>${esc(c.name)}</b> <span class="muted small">· ${i.type} · ${dayLabel(i.at)} ${fmtT(i.at)}</span><div class="small muted">Interviewer: ${esc(i.ivs.map(uname).join(', '))}${i.reminded?` · reminded ${rel(i.reminded)}`:''}</div></div>${btn('fbform','Enter on behalf',{p:i.id,cls:'sm ghost'})}</div>`}).join('')||'<div class="empty">All feedback is in.</div>'}</div>
- <div class="field" style="margin-top:12px"><label for="rf_m">Reminder message</label><textarea class="in" id="rf_m" rows="4">Hi, could you add your structured feedback for the interview(s) listed in RecruitFlow today? The candidates are waiting for a next step. Thanks! — ${esc(uname(ME))}</textarea></div>`,
+ <div class="field" style="margin-top:12px"><label for="rf_m">Reminder message</label><textarea class="in" id="rf_m" rows="4">Hi, could you add your structured feedback for the interview(s) listed in Claudruit today? The candidates are waiting for a next step. Thanks! — ${esc(uname(ME))}</textarea></div>`,
  l.length?`${btn('mclose','Cancel')}${btn('rfok','Send reminders',{cls:'p',icon:'send'})}`:btn('mclose','Close'),true)}
 
 /* ================= CV UPLOAD & EXTRACTION ================= */

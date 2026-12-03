@@ -24,7 +24,7 @@ function mMove(aid){const a=app(aid),c=cand(a.cand);
  modal('Move stage',`<p style="margin-top:0">${esc(c.name)} · ${esc(vac(a.vac).title)} · currently <b>${STAGE_L[a.stage]}</b></p>
  <div class="field"><label for="mv_s">New stage</label><select class="in" id="mv_s">${STAGES.map(s=>`<option value="${s}" ${s===a.stage?'disabled':''} ${STAGES.indexOf(s)===STAGES.indexOf(a.stage)+1?'selected':''}>${STAGE_L[s]}</option>`).join('')}</select></div>
  <div class="field" style="margin-top:12px"><label for="mv_n">Decision note (optional)</label><textarea class="in" id="mv_n" placeholder="Why are you moving this candidate?"></textarea></div>
- <div class="guard">${ic('shield','s')} You decide the next stage. RecruitFlow AI never moves candidates automatically.</div>`,
+ <div class="guard">${ic('shield','s')} You decide the next stage. Claudruit never moves candidates automatically.</div>`,
  `${btn('mclose','Cancel')}${btn('mvok','Move candidate',{p:aid,cls:'p'})}`)}
 function mNote(cid,aid){modal('Add note',`<div class="field"><label for="nt_t">Note about ${esc(cand(cid).name)}</label><textarea class="in" id="nt_t" rows="5" placeholder="Visible to the hiring team"></textarea></div>`,`${btn('mclose','Cancel')}${btn('ntok','Save note',{p:cid,q:aid,cls:'p'})}`)}
 function addNote(cid,aid,text){if(!text.trim())return toast('Write a note first');S.notes.push({id:nid('n'),cand:cid,app:aid||null,at:Date.now(),by:ME,text:text.trim()});log(`Note added — ${cand(cid).name}`,{cand:cid,app:aid||null,vac:aid?app(aid).vac:null,type:'note'});toast('Note added')}
@@ -87,7 +87,7 @@ function mReject(aid){const a=app(aid),c=cand(a.cand);
  <div class="field"><label for="rj_r">Reason (required)</label><select class="in" id="rj_r"><option value="">Select a reason…</option>${['Does not meet a must-have requirement','Candidate withdrew','Another candidate selected','Position closed or on hold','Other'].map(r=>`<option>${r}</option>`).join('')}</select></div>
  <div class="field" style="margin-top:12px"><label for="rj_n">Internal note</label><textarea class="in" id="rj_n" placeholder="Which job-related evidence supports this decision?"></textarea></div>
  <label class="row small" style="margin-top:12px"><input type="checkbox" id="rj_m" checked> Send a respectful rejection email (simulated)</label>
- <div class="guard">${ic('shield','s')} This is your decision. RecruitFlow AI never rejects candidates automatically and does not suggest rejections.</div>`,`${btn('mclose','Cancel')}${btn('rjok','Reject candidate',{p:aid,cls:'p'})}`)}
+ <div class="guard">${ic('shield','s')} This is your decision. Claudruit never rejects candidates automatically and does not suggest rejections.</div>`,`${btn('mclose','Cancel')}${btn('rjok','Reject candidate',{p:aid,cls:'p'})}`)}
 function mTask(pre={}){modal('Create task',`<div class="form"><div class="field full"><label for="tk_t">Task</label><input class="in" id="tk_t" value="${esc(pre.title||'')}" placeholder="e.g. Follow up with Emma"></div>
  <div class="field"><label for="tk_c">Related candidate</label><select class="in" id="tk_c"><option value="">—</option>${S.candidates.filter(c=>appsOfCand(c.id).some(a=>a.status==='active')).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${pre.cand===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
  <div class="field"><label for="tk_v">Related vacancy</label><select class="in" id="tk_v"><option value="">—</option>${S.vacancies.map(v=>`<option value="${v.id}" ${pre.vac===v.id?'selected':''}>${esc(v.title)}</option>`).join('')}</select></div>
@@ -96,7 +96,7 @@ function mTask(pre={}){modal('Create task',`<div class="form"><div class="field 
 function mReqFb(){const l=fbMissing();
  modal('Request interview feedback',`<p class="muted" style="margin-top:0">${l.length} completed interview${l.length===1?'':'s'} without feedback. A reminder is sent to each interviewer (simulated).</p>
  <div class="card list">${l.map(i=>{const c=cand(app(i.app).cand);return`<div class="li"><div style="flex:1"><b>${esc(c.name)}</b> <span class="muted small">· ${i.type} · ${dayLabel(i.at)} ${fmtT(i.at)}</span><div class="small muted">Interviewer: ${esc(i.ivs.map(uname).join(', '))}${i.reminded?` · reminded ${rel(i.reminded)}`:''}</div></div>${btn('fbform','Enter on behalf',{p:i.id,cls:'sm ghost'})}</div>`}).join('')||'<div class="empty">All feedback is in.</div>'}</div>
- <div class="field" style="margin-top:12px"><label for="rf_m">Reminder message</label><textarea class="in" id="rf_m" rows="4">Hi, could you add your structured feedback for the interview(s) listed in RecruitFlow today? The candidates are waiting for a next step. Thanks! — ${esc(uname(ME))}</textarea></div>`,
+ <div class="field" style="margin-top:12px"><label for="rf_m">Reminder message</label><textarea class="in" id="rf_m" rows="4">Hi, could you add your structured feedback for the interview(s) listed in Claudruit today? The candidates are waiting for a next step. Thanks! — ${esc(uname(ME))}</textarea></div>`,
  l.length?`${btn('mclose','Cancel')}${btn('rfok','Send reminders',{cls:'p',icon:'send'})}`:btn('mclose','Close'),true)}
 
 /* ================= CV UPLOAD & EXTRACTION ================= */

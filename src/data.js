@@ -28,7 +28,7 @@ const S={users:[],vacancies:[],candidates:[],applications:[],interviews:[],feedb
 const nid=p=>p+(++S.seq);
 
 S.users=[
-{id:'u1',name:'Hamza Yassine',role:'Recruiter',email:'hamza.yassine@recruitflow.demo'},
+{id:'u1',name:'Hamza Yassine',role:'Recruiter',email:'hamza.yassine@claudruit.demo'},
 {id:'u2',name:'Sarah De Smet',role:'Hiring Manager · Digital HR'},
 {id:'u3',name:'Pieter Wouters',role:'Head of Talent Acquisition'},
 {id:'u4',name:'Katrien Maes',role:'HR Director'},

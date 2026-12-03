@@ -1,8 +1,8 @@
-# RecruitFlow AI
+# Claudruit
 
 > From vacancy to hire, with AI doing the admin and recruiters making the decisions.
 
-RecruitFlow AI is a hackathon MVP of an AI-native Applicant Tracking System and recruitment case management platform. AI extracts, summarises, organises and suggests; recruiters make every hiring decision.
+Claudruit is a hackathon MVP of an AI-native Applicant Tracking System and recruitment case management platform. AI extracts, summarises, organises and suggests; recruiters make every hiring decision.
 
 ## Run it
 
