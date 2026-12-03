@@ -18,11 +18,11 @@ const ivThisWeek=()=>{const[a,b]=weekBounds();return S.interviews.filter(i=>i.at
 let RT={v:'home'};
 const UI={vacView:'cards',vacFilter:'All',cf:{q:'',vac:'',stage:'',loc:'',flag:''},vcf:'',ivTab:'upcoming',taskTab:'open',copilot:false,lastMove:null,aiTasks:null};
 function go(v,o={}){RT=Object.assign({v},o);UI.ctxIv=null;render();window.scrollTo(0,0);closeSearch()}
-const NAVMAP={home:'home',vacancies:'vacancies',vac:'vacancies',newvac:'vacancies',candidates:'candidates',cand:'candidates',interviews:'interviews',tasks:'tasks',copilot:'copilot',reports:'reports',notifs:'notifs',settings:'settings',search:''};
+const NAVMAP={home:'home',vacancies:'vacancies',vac:'vacancies',newvac:'vacancies',candidates:'candidates',cand:'candidates',interviews:'interviews',tasks:'tasks',copilot:'copilot',voice:'voice',call:'voice',screening:'voice',reports:'reports',notifs:'notifs',settings:'settings',search:''};
 function render(){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===NAVMAP[RT.v]));
  const V=VIEWS[RT.v]||VIEWS.home;$('#view').innerHTML=V();
- $('#tcnt').textContent=S.tasks.filter(t=>t.status==='open').length;
+ $('#tcnt').textContent=S.tasks.filter(t=>t.status==='open').length;{const n=S.screenings.filter(x=>x.review==='required').length;$('#vcnt').textContent=n||'';$('#vcnt').style.display=n?'':'none'}
  const un=S.notifications.filter(n=>!n.read).length;$('#ndot').textContent=un;$('#ndot').style.display=un?'grid':'none';
  afterRender();renderChat()}
 function afterRender(){bindKanban();drawCharts()}

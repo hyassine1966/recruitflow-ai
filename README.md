@@ -24,6 +24,8 @@ src/
   app2.js         Candidates, Candidate 360, tasks, reports, search, settings
   claudruit.js    Claudruit AI Recruiter: context, intents, sources
   app3.js         Modals, CV upload flow, drag-and-drop, events
+  voice.js        Voice Recruiter: VoiceProvider abstraction, screening plans, demo calls, review, dashboard, settings
+  init.js         Startup
 ```
 
 After editing a file in `src/`, run `python3 build.py` to regenerate `index.html`.
@@ -43,6 +45,7 @@ Candidate and Application are separate: a candidate can have several application
 - **CV upload**: real text extraction from PDF (pdf.js), DOCX (mammoth) and TXT in the browser, with rule-based field extraction. Missing fields show as "Not found in CV"
 - **Claudruit (AI Recruiter)**: side panel and full page. Context-aware (candidate, vacancy, interview), labels information as confirmed, evidence found, partial, not found or unknown, and cites its sources. "Claudruit provides the intelligence. The recruiter makes the decision."
 - **Interviews**: scheduling and structured feedback with an AI summary
+- **Voice Recruiter**: AI recruitment calls (pre-screening, vacancy-specific, availability check, follow-up, talent pool reactivation) with AI disclosure and consent, an editable screening plan, live call view, transcript, structured candidate-stated facts, factual summary, missing information, candidate questions and mandatory recruiter review. Runs on a simulated demo provider; real providers plug into the `VoiceProvider` interface with backend-only credentials
 - **Tasks** with AI-suggested tasks, **Reports**, **Notifications**, global search (press `/`)
 
 ## Responsible AI principles

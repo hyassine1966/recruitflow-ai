@@ -23,8 +23,8 @@ VIEWS.candidates=()=>{const f=UI.cf;const l=candFilter();const locs=[...new Set(
 /* ---------- Candidate 360 ---------- */
 VIEWS.cand=()=>{const c=cand(RT.id);if(!c)return'<div class="empty">Candidate not found.</div>';
  const apps=appsOfCand(c.id);const a=app(RT.app)&&app(RT.app).cand===c.id?app(RT.app):primaryApp(c.id);RT.app=a?.id;const v=a?vac(a.vac):null;const tab=RT.tab||'overview';
- const tabs=['overview','experience','skills','applications','interviews','notes','communication','documents','activity'];
- const cnt={notes:S.notes.filter(n=>n.cand===c.id).length,interviews:S.interviews.filter(i=>apps.some(x=>x.id===i.app)).length,documents:S.documents.filter(d=>d.cand===c.id).length,applications:apps.length};
+ const tabs=['overview','experience','skills','applications','interviews','voice','notes','communication','documents','activity'];
+ const cnt={notes:S.notes.filter(n=>n.cand===c.id).length,interviews:S.interviews.filter(i=>apps.some(x=>x.id===i.app)).length,documents:S.documents.filter(d=>d.cand===c.id).length,applications:apps.length,voice:S.screenings.filter(s=>s.cand===c.id).length};
  const closed=!a||a.status!=='active';
  return`<div class="crumb"><a data-a="nav" data-p="candidates">Candidates</a>${ic('chev','s')}${v?`<a data-a="vac" data-p="${v.id}">${esc(v.title)}</a>${ic('chev','s')}`:''}<span>${esc(c.name)}</span></div>
  <div class="card hero">${av(c.name,'lg')}<div class="grow"><div class="row"><h1>${esc(c.name)}</h1>${a?.status==='rejected'?'<span class="badge bad">Rejected</span>':''}</div>
@@ -33,8 +33,8 @@ VIEWS.cand=()=>{const c=cand(RT.id);if(!c)return'<div class="empty">Candidate no
   <div class="col" style="gap:8px;min-width:240px"><div class="small muted">Current application</div>
   ${apps.length>1?`<select class="in" data-in="capp" aria-label="Application">${apps.map(x=>`<option value="${x.id}" ${x.id===a?.id?'selected':''}>${esc(vac(x.vac).title)} — ${x.status==='active'?STAGE_L[x.stage]:x.status}</option>`).join('')}</select>`:`<a data-a="vac" data-p="${v?.id}" href="#"><b>${esc(v?.title||'—')}</b></a>`}
   <div class="row">${a?stB(a.stage):''}<span class="small muted">${a?daysIn(a)+' days in stage':''}</span></div></div></div>
- <div class="row" style="margin:14px 0 18px">${a&&!closed?btn('move','Move Stage',{p:a.id,cls:'p',icon:'move'}):''}${btn('note','Add Note',{p:c.id,q:a?.id||'',icon:'note'})}${a&&!closed?btn('sched','Schedule Interview',{p:a.id,icon:'cal'}):''}${btn('msg','Send Message',{p:c.id,q:a?.id||'',icon:'send'})}${btn('prepc','Prepare with Claudruit',{p:c.id,cls:'ai',icon:'spark'})}<span style="flex:1"></span>${a&&!closed?btn('reject','Reject Candidate',{p:a.id,cls:'danger',icon:'userx'}):''}</div>
- <div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" class="${t===tab?'on':''}" data-a="ctab" data-p="${t}">${t[0].toUpperCase()+t.slice(1)}${cnt[t]?` <span class="muted">${cnt[t]}</span>`:''}</button>`).join('')}</div>
+ <div class="row" style="margin:14px 0 18px">${a&&!closed?btn('move','Move Stage',{p:a.id,cls:'p',icon:'move'}):''}${btn('note','Add Note',{p:c.id,q:a?.id||'',icon:'note'})}${a&&!closed?btn('sched','Schedule Interview',{p:a.id,icon:'cal'}):''}${btn('msg','Send Message',{p:c.id,q:a?.id||'',icon:'send'})}${btn('vstart','Start AI Voice Screening',{p:c.id,icon:'phone'})}${btn('prepc','Prepare with Claudruit',{p:c.id,cls:'ai',icon:'spark'})}<span style="flex:1"></span>${a&&!closed?btn('reject','Reject Candidate',{p:a.id,cls:'danger',icon:'userx'}):''}</div>
+ <div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" class="${t===tab?'on':''}" data-a="ctab" data-p="${t}">${t==='voice'?'Voice screenings':t[0].toUpperCase()+t.slice(1)}${cnt[t]?` <span class="muted">${cnt[t]}</span>`:''}</button>`).join('')}</div>
  ${CT[tab](c,a)}`};
 const CT={};
 const unk=t=>`<span class="unk">${t}</span>`;
@@ -55,6 +55,7 @@ CT.overview=(c,a)=>{const na=nextAction(c,a);const miss=a?missingInfo(c,a):[];co
  <div class="card pad"><h3>Key information</h3><div class="kv" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px">${kv.map(([k,x])=>`<div><small>${k}</small><b>${x?esc(x):unk(k==='Salary expectation'||k==='Availability'?'Not found':'Unknown')}</b>${x&&c.confirmed&&((k==='Salary expectation'&&c.confirmed.salary)||(k==='Availability'&&c.confirmed.avail))?`<small style="color:var(--pri)">Confirmed · ${esc(k==='Salary expectation'?c.confirmed.salary:c.confirmed.avail)}</small>`:''}</div>`).join('')}</div></div>
  <div class="card pad"><div class="row between"><h3>Missing information</h3><span class="badge ${miss.length?'warn':'ok'}">${miss.length||'None'}</span></div>
   ${miss.length?`<ul style="margin:10px 0 0;padding-left:18px">${miss.map(m=>`<li>${esc(m)}</li>`).join('')}</ul><div class="small muted" style="margin-top:8px">Not found in the CV or interview feedback. Validate with the candidate — never assumed.</div>${btn('msg','Ask candidate',{p:c.id,q:a?.id||'',cls:'sm',icon:'send'})}`:'<p class="small muted">Nothing missing against the explicit requirements.</p>'}</div>
+ ${voiceCard(c)}
  ${up?`<div class="card pad"><h3>Upcoming interview</h3><div style="margin-top:8px"><b>${up.type}</b></div><div class="small muted">${dayLabel(up.at)} · ${fmtT(up.at)} · ${up.dur} min · ${esc(up.ivs.map(uname).join(', '))}</div><div class="small muted">${up.online?ic('video','s')+' '+esc(up.link):esc(up.location)}</div><div class="row" style="margin-top:10px">${btn('prepc','Prepare',{p:c.id,cls:'sm ai',icon:'spark'})}${btn('fbform','Enter feedback',{p:up.id,cls:'sm'})}</div></div>`:''}
  ${ex?`<div class="card pad"><div class="row between"><h3>Information extracted from CV</h3><span class="aitag">AI</span></div>${extractDL(ex)}<div class="small muted" style="margin-top:8px">From ${esc(ex.file)} · ${rel(ex.at)}</div></div>`:''}
  </div></div>`};

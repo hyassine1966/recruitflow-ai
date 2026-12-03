@@ -193,7 +193,7 @@ const ACT={
  prepnote:(p,q)=>{const last=[...S.chat].reverse().find(m=>m.r==='a');const tmp=document.createElement('div');tmp.innerHTML=last.h;tmp.querySelectorAll('.cpact,.srcs,.basis,.guard,.badge,.src').forEach(x=>x.remove());
   S.notes.push({id:nid('n'),cand:p,app:q,at:Date.now(),by:ME,text:'Interview preparation (Claudruit draft, reviewed by recruiter):\n'+[...tmp.querySelectorAll('p,li')].map(x=>(x.tagName==='LI'?'• ':'')+x.textContent.replace(/\s+/g,' ').trim()).join('\n')});log(`Note added — interview preparation for ${cand(p).name}`,{cand:p,app:q,vac:app(q).vac,type:'note'});render();toast('Saved to notes')},
  ask:p=>{closeSearch();ask(p)},ivai:p=>{UI.ctxIv=p;openCopilot()},ivgo:p=>{UI.ivTab=p||'upcoming';go('interviews')},cfq:p=>{UI.cf={q:p,vac:'',stage:'',loc:'',flag:''};go('candidates')},cpopen:()=>openCopilot(),cpclose:closeCopilot,cpclear:()=>{S.chat=[];renderChat()},
- nopen:p=>{const n=byId(S.notifications,p);n.read=true;const k=n.link;if(k.v==='cand')go('cand',{id:k.id});else if(k.f){UI.cf={q:'',vac:'',stage:'',loc:'',flag:k.f};go('candidates')}else{if(k.tab)UI.ivTab=k.tab;go(k.v)}},
+ nopen:p=>{const n=byId(S.notifications,p);n.read=true;const k=n.link;if(k.v==='cand')go('cand',{id:k.id});else if(k.f){UI.cf={q:'',vac:'',stage:'',loc:'',flag:k.f};go('candidates')}else{if(k.tab)UI.ivTab=k.tab;go(k.v,k.id?{id:k.id}:{})}},
  nread:()=>{S.notifications.forEach(n=>n.read=true);render()},
  sall:p=>go('search',{q:p}),mclose:closeModal,login:()=>{$('#login').remove();try{sessionStorage.setItem('rf_in','1')}catch(e){}}};
 const INP={
@@ -217,7 +217,3 @@ document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.form==='ask
 document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d){e.preventDefault();d.classList.add('over')}});
 document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d){e.preventDefault();const f=e.dataTransfer.files[0];if(f)runExtraction(()=>fileText(f),f.name)}});
 
-/* ================= INIT ================= */
-try{if(sessionStorage.getItem('rf_in'))$('#login')?.remove()}catch(e){}
-render();
-window.__rf={go,ask,closeCopilot,mSched,mFeedback,S};

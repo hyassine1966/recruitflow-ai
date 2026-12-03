@@ -159,6 +159,10 @@ C('c17','Elise','Bogaerts','Senior Talent Sourcer','Antwerp',7,['Dutch','English
 C('c18','Maxime','Lambert','HR Transformation Lead','Brussels',10,['French','Dutch','English'],['HR Transformation','Workday','Stakeholder Management','Consulting','Generative AI','Recruitment'],'Leads HR transformation programmes.',
  [['HR Transformation Lead','Zenne Bank','Brussels',Y-4,null,'Leads HR transformation including Workday rollout and generative AI use cases for HR.'],['Senior HR Consultant','Dijle Advisory','Brussels',Y-10,Y-4,'Consulting on recruitment and HR operating models.']],
  ['Master in Management — Solvay'],[],'3 months','€78,000 gross/year',{createdAt:at(-24)}),
+C('c20','Sarah','Peeters','Recruiter','Antwerp',5,['Dutch','English'],['Recruitment','Sourcing','Bullhorn','Volume Recruitment','Interviewing'],
+ 'Recruiter in logistics with five years of experience.',
+ [['Recruiter','Brabo Logistics','Antwerp',Y-5,null,'Recruitment for drivers, warehouse employees and management profiles. Manages around 20 open vacancies.']],
+ ['Bachelor in Business Management — Karel de Grote Hogeschool'],[],null,null,{source:'Talent pool',createdAt:at(-200)}),
 C('c19','Ahmed','El Amrani','Senior Recruiter','Brussels',9,['Dutch','French','English'],['Recruitment','Workday','Stakeholder Management','Agency Recruitment'],'Senior recruiter with agency and in-house experience.',
  [['Senior Recruiter','Zenne Bank','Brussels',Y-4,null,'In-house recruitment in Workday.'],['Recruitment Consultant','Talentbrug Agency','Brussels',Y-9,Y-4,'Agency recruitment.']],['Master in Psychology — VUB'],[],'2 months','€61,000 gross/year',{createdAt:at(-31)})
 ];
@@ -175,7 +179,7 @@ A('a10','c10','v1','SCREENING',5,12,3),A('a11','c11','v1','SCREENING',4,14,0),A(
 A('a13','c13','v1','INTERVIEW',6,19,1),A('a14','c14','v1','NEW',4,4,3),A('a15','c15','v1','SCREENING',3,13,2),
 A('a16','c16','v1','NEW',5,5,4),A('a17','c17','v1','SCREENING',6,18,4),A('a18','c18','v1','FINAL',3,24,1),
 A('a19','c19','v2','OFFER',2,31,1,{offer:{status:'Pending approval',salary:'€61,000',created:at(-2,16)}}),
-A('a20','c2','v6','SCREENING',8,10,4)];
+A('a20','c2','v6','SCREENING',8,10,4),A('a21','c20','v2','NEW',5,5,2)];
 
 /* ================= GENERATED CANDIDATES ================= */
 const FN=['Lotte','Pieter','Jens','Lien','Ruben','Fien','Louise','Karim','Ines','Sander','Robbe','Jana','Stijn','Tine','Dries','Femke','Amira','Youssef','Bilal','Sarah','Laura','Lisa','Matthias','Jonas','Senne','Emiel','Marie','Camille','Olivier','Antoine','Chloé','Manon','Lena','Noah','Liam','Mila','Zoë','Hugo','Victor','Anouk','Mats','Rania','Samir','Elif','Bert','Griet','Wannes','Jolien','Seppe','Axelle'];
@@ -193,7 +197,7 @@ const FAM={
  eb:{titles:['Employer Branding Manager','Marketing Manager','Content Strategist'],skills:['Employer Branding','Content Strategy','Recruitment Marketing','Video Production','Social Media'],desc:['Employer branding campaigns across social media.','Content strategy for recruitment marketing.']},
  ops:{titles:['HR Administrator','HR Assistant','HR Operations Officer'],skills:['HR Administration','HRIS','Excel','Onboarding','Payroll Support'],desc:['HR administration and contract follow-up.','Onboarding coordination.']}};
 const VFAM={v2:'rec',v3:'hrbp',v4:'data',v5:'rec',v6:'hris',v7:'pa',v8:'pay',v9:'ld',v10:'eb',v11:'ops',v12:'hris'};
-const VCOUNT={v2:8,v3:8,v4:7,v5:8,v6:5,v7:4,v8:5,v9:5,v10:5,v11:4,v12:7};
+const VCOUNT={v2:7,v3:8,v4:7,v5:8,v6:5,v7:4,v8:5,v9:5,v10:5,v11:4,v12:7};
 const used=new Set(S.candidates.map(c=>c.name));
 const usedFirst=new Set(core.map(c=>c.first));
 let gi=100;
