@@ -1,0 +1,44 @@
+==================================================
+02. FEATURE PROMPT: VOICE RECRUITER
+==================================================
+
+You are continuing development of my existing recruitment platform “Claudruit”.
+
+IMPORTANT:
+
+This prompt is an ADDITION to the original Claudruit Master Prompt.
+
+It does NOT replace, override or redesign the existing Claudruit application.
+
+The existing Claudruit application, architecture, functionality, UI, branding,
+navigation, database models and recruitment workflows must remain intact unless
+a modification is specifically required to integrate this new feature.
+
+NEW FEATURE TO ADD:
+
+“Voice Recruiter”
+
+Your task is to extend the existing Claudruit application with a complete
+end-to-end AI Voice Recruiter capability.
+
+Before making any changes:
+
+1. Inspect the existing Claudruit codebase.
+2. Understand the current architecture.
+3. Identify existing candidate, vacancy and recruiter models.
+4. Identify the current recruitment pipeline.
+5. Identify existing AI functionality.
+6. Identify existing authentication and authorization.
+7. Identify the current design system and UI components.
+
+Reuse existing components and data models wherever possible.
+
+Do NOT:
+
+- rebuild Claudruit from scratch
+- remove existing functionality
+- replace the existing recruitment pipeline
+- duplicate candidate or vacancy models
+- redesign unrelated parts of the application
+
+The Voice Recruiter must feel like a native extension of Claudruit.

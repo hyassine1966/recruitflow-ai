@@ -1,0 +1,7 @@
+==================================================
+03. FEATURE PROMPT: AI SOURCING
+==================================================
+
+STATUS: Not yet written.
+
+This feature prompt is an ADDITION to the Claudruit Master Prompt (01).

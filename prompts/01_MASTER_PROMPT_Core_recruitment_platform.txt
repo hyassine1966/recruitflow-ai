@@ -1,0 +1,1582 @@
+You are a senior product designer, UX designer, full-stack engineer, AI engineer, and recruitment technology expert.
+
+Build a polished, working MVP web application called:
+
+RECRUITFLOW AI
+
+Tagline:
+"From vacancy to hire, with AI doing the admin and recruiters making the decisions."
+
+==================================================
+1. PRODUCT VISION
+==================================================
+
+RecruitFlow AI is an AI-native Applicant Tracking System and Recruitment Case Management platform.
+
+It should feel inspired by modern recruitment platforms such as Bullhorn, Recruitee and Workday, but it must NOT simply copy them.
+
+The key differentiator is:
+
+Traditional ATS platforms require recruiters to manually update, search, summarize and manage large amounts of recruitment information.
+
+RecruitFlow AI should proactively help recruiters understand:
+
+- what needs attention
+- which candidates require follow-up
+- where hiring processes are stuck
+- what information is missing
+- how candidates compare against explicit vacancy requirements
+- what the recruiter should do next
+
+Core philosophy:
+
+"AI does the administrative work. Humans make the hiring decisions."
+
+The AI must NOT autonomously decide who should be hired or rejected.
+
+AI can:
+- extract information
+- summarize information
+- identify missing information
+- organize information
+- retrieve information
+- suggest questions
+- suggest next actions
+- highlight evidence against explicit job requirements
+
+AI should NOT:
+- automatically hire candidates
+- automatically reject candidates
+- infer protected characteristics
+- make personality judgments from CVs
+- rank candidates solely using an opaque AI score
+- invent missing candidate information
+
+Recruiters remain responsible for employment decisions.
+
+==================================================
+2. TARGET USERS
+==================================================
+
+Primary users:
+
+1. Recruiter / Talent Acquisition Specialist
+2. Hiring Manager
+3. Recruitment Manager / Head of Talent Acquisition
+
+For the MVP, optimize the experience primarily for recruiters.
+
+==================================================
+3. MAIN NAVIGATION
+==================================================
+
+Create a professional SaaS-style left navigation containing:
+
+- Home
+- Vacancies
+- Candidates
+- Interviews
+- Tasks
+- Claudruit
+- Reports
+
+At the bottom:
+
+- Notifications
+- Settings
+- User profile
+
+Use a clean modern B2B SaaS visual design.
+
+The application should feel realistic enough to demo as a real product.
+
+==================================================
+4. SCREEN 1: HOME / RECRUITMENT DASHBOARD
+==================================================
+
+Create a dashboard showing:
+
+Open Vacancies
+12
+
+Active Candidates
+86
+
+Interviews This Week
+14
+
+Offers Pending
+3
+
+Below these KPIs create a section:
+
+YOUR PRIORITIES
+
+Show actionable cards such as:
+
+3 candidates awaiting interview feedback
+
+5 candidates have not received an update for more than 5 working days
+
+2 high-priority candidates need recruiter review
+
+2 offers await approval
+
+Each card should have a CTA.
+
+Examples:
+
+Review candidates
+Request feedback
+View offers
+
+Add:
+
+UPCOMING INTERVIEWS
+
+Show:
+- candidate
+- position
+- date/time
+- interviewer
+- interview type
+
+Add:
+
+RECENT ACTIVITY
+
+Create a chronological activity feed.
+
+Examples:
+
+"Emma Janssens moved to Interview"
+
+"Julie Vermeulen submitted interview feedback"
+
+"New candidate added to AI Consultant HR"
+
+"Offer created for Ahmed El Amrani"
+
+==================================================
+5. MORNING RECRUITER
+==================================================
+
+Create a prominent AI-powered feature on the Home page:
+
+MORNING RECRUITER
+
+Example:
+
+Good morning, Hamza.
+
+Here are your recruitment priorities for today.
+
+1. INTERVIEW FEEDBACK
+
+3 interviews were completed yesterday but feedback is still missing.
+
+Recommended action:
+Request feedback
+
+2. CANDIDATE FOLLOW-UP
+
+5 candidates have had no communication for more than 5 working days.
+
+Recommended action:
+Review candidates
+
+3. AI CONSULTANT HR
+
+2 new candidates meet all explicit must-have requirements and are ready for recruiter review.
+
+Recommended action:
+Review candidates
+
+4. INTERVIEW PREPARATION
+
+You have an interview with Emma Janssens at 14:00.
+
+Recommended action:
+Prepare interview
+
+Important:
+
+Morning Recruiter should function like an intelligent task prioritization assistant.
+
+It should NOT make hiring decisions.
+
+==================================================
+6. SCREEN 2: VACANCIES
+==================================================
+
+Create a Vacancies page.
+
+Show vacancies in cards or table format.
+
+Example vacancies:
+
+AI Consultant HR
+Senior Recruiter
+HR Business Partner
+Data Analyst
+Talent Acquisition Specialist
+HRIS Consultant
+
+Display:
+
+- vacancy title
+- department
+- hiring manager
+- location
+- employment type
+- number of candidates
+- status
+- days open
+
+Example:
+
+AI Consultant HR
+Department: Digital HR
+Hiring Manager: Sarah De Smet
+Location: Antwerp
+Candidates: 18
+Days open: 21
+Status: Active
+
+Add button:
+
++ Create Vacancy
+
+==================================================
+7. CREATE VACANCY
+==================================================
+
+Create a vacancy creation form containing:
+
+Job title
+Department
+Hiring manager
+Location
+Employment type
+Work model
+Salary range
+Job description
+
+Add sections:
+
+MUST-HAVE REQUIREMENTS
+
+Allow recruiter to add structured requirements.
+
+Example:
+
+Minimum 3 years recruitment experience
+Experience with ATS platforms
+Dutch and English
+Stakeholder management
+
+NICE-TO-HAVE REQUIREMENTS
+
+Example:
+
+AI experience
+Consulting experience
+Workday experience
+HR transformation experience
+
+Add:
+
+GENERATE WITH AI
+
+The AI should be able to help create:
+
+- job description
+- screening questions
+- interview questions
+- structured interview scorecard
+
+==================================================
+8. VACANCY DETAIL PAGE
+==================================================
+
+The vacancy detail should contain tabs:
+
+Overview
+Pipeline
+Candidates
+Interviews
+Activity
+Insights
+
+Overview should display:
+
+Job information
+Hiring manager
+Recruiter
+Requirements
+Candidate count
+Recruitment progress
+Days open
+
+Add an AI vacancy summary:
+
+"Recruitment activity is progressing normally. 18 candidates are currently active. 6 candidates are awaiting recruiter screening and 2 interviews require feedback."
+
+==================================================
+9. SCREEN 3: CANDIDATE PIPELINE
+==================================================
+
+Create a Kanban-style recruitment pipeline.
+
+Columns:
+
+NEW
+SCREENING
+INTERVIEW
+FINAL INTERVIEW
+OFFER
+HIRED
+
+Candidate cards should contain:
+
+Candidate name
+Current job title
+Years of experience
+Location
+Key skills
+Days in stage
+Avatar
+
+Example candidates:
+
+Emma Janssens
+Senior Recruiter
+8 years experience
+Antwerp
+
+Lucas Peeters
+HR Technology Consultant
+6 years experience
+Brussels
+
+Mohammed El Amrani
+Talent Acquisition Specialist
+5 years experience
+Mechelen
+
+Julie Vermeulen
+HR Business Partner
+7 years experience
+Ghent
+
+Thomas Jacobs
+Workday Consultant
+4 years experience
+Antwerp
+
+Allow drag-and-drop between stages if technically feasible.
+
+Changes should update candidate status and activity history.
+
+==================================================
+10. SCREEN 4: CANDIDATE 360 PROFILE
+==================================================
+
+Create a detailed Candidate 360 page.
+
+Header:
+
+Emma Janssens
+
+Senior Recruiter
+Antwerp, Belgium
+
+Contact information:
+Email
+Phone
+LinkedIn placeholder
+
+Current application:
+AI Consultant HR
+
+Current stage:
+Interview
+
+Add actions:
+
+Move Stage
+Add Note
+Schedule Interview
+Send Message
+Reject Candidate
+
+Tabs:
+
+Overview
+Experience
+Skills
+Applications
+Interviews
+Notes
+Communication
+Documents
+Activity
+
+==================================================
+11. CANDIDATE OVERVIEW
+==================================================
+
+Show:
+
+Professional summary
+
+8 years of recruitment experience across corporate and agency recruitment. Strong experience in stakeholder management, sourcing and ATS platforms.
+
+KEY INFORMATION
+
+Location
+Antwerp
+
+Experience
+8 years
+
+Languages
+Dutch
+English
+
+Current role
+Senior Recruiter
+
+Availability
+1 month
+
+Salary expectation
+Unknown
+
+Add:
+
+MISSING INFORMATION
+
+Example:
+
+Salary expectation
+Consulting experience
+AI project experience
+
+==================================================
+12. CV UPLOAD AND AI EXTRACTION
+==================================================
+
+Allow recruiters to upload a CV.
+
+Support PDF and DOCX interface.
+
+After upload, show:
+
+"Analyzing CV..."
+
+Simulate or implement extraction of:
+
+Personal information
+Current job
+Work history
+Education
+Skills
+Languages
+Certifications
+
+The extracted information should populate the candidate profile.
+
+Show an AI extraction panel:
+
+Information extracted from CV
+
+Name:
+Emma Janssens
+
+Current role:
+Senior Recruiter
+
+Experience:
+8 years
+
+Skills:
+Recruitment
+Sourcing
+Workday
+LinkedIn Recruiter
+Stakeholder Management
+
+Languages:
+Dutch
+English
+
+If information is uncertain or missing, explicitly show:
+
+"Not found in CV"
+
+Never invent candidate information.
+
+==================================================
+13. AI EVIDENCE AGAINST VACANCY
+==================================================
+
+Create a section:
+
+EVIDENCE AGAINST VACANCY REQUIREMENTS
+
+IMPORTANT:
+
+Do NOT create a generic opaque "AI Match Score."
+
+Instead compare candidate evidence against explicit requirements.
+
+Example:
+
+REQUIREMENT
+Minimum 3 years recruitment experience
+
+STATUS
+Evidence found
+
+EVIDENCE
+Candidate has approximately 8 years of recruitment experience.
+
+------------------------------------------------
+
+REQUIREMENT
+Experience with ATS platforms
+
+STATUS
+Evidence found
+
+EVIDENCE
+Workday and LinkedIn Recruiter listed in CV.
+
+------------------------------------------------
+
+REQUIREMENT
+Dutch and English
+
+STATUS
+Evidence found
+
+EVIDENCE
+Both languages listed.
+
+------------------------------------------------
+
+REQUIREMENT
+Consulting experience
+
+STATUS
+No evidence found
+
+EVIDENCE
+No explicit consulting experience identified in the CV.
+
+------------------------------------------------
+
+REQUIREMENT
+AI experience
+
+STATUS
+Unknown
+
+EVIDENCE
+No explicit AI project experience found.
+
+Use statuses:
+
+Evidence found
+Partial evidence
+No evidence found
+Unknown
+
+Visually represent these using:
+Green
+Orange
+Grey
+
+Never say:
+
+"This candidate should be hired."
+
+Instead say:
+
+"Recruiter review recommended."
+
+==================================================
+14. NEXT BEST ACTION
+==================================================
+
+On every candidate profile, create:
+
+NEXT BEST ACTION
+
+Example:
+
+"Schedule a screening conversation and validate consulting experience, AI experience and salary expectations."
+
+Buttons:
+
+Schedule screening
+Add note
+Move stage
+
+==================================================
+15. SCREEN 5: CLAUDRUIT – AI RECRUITER
+==================================================
+
+Create an AI-native recruiting assistant inside RecruitFlow AI called:
+
+CLAUDRUIT
+
+Claudruit is the intelligent AI recruiting assistant within RecruitFlow AI.
+
+Claudruit should feel like an integrated member of the recruitment workflow, not like a generic chatbot added to an ATS.
+
+Claudruit helps recruiters:
+
+- identify what needs their attention
+- retrieve candidate information
+- retrieve vacancy information
+- summarize recruitment processes
+- prepare for interviews
+- identify missing candidate information
+- analyze available evidence against explicit vacancy requirements
+- identify candidates or applications that require follow-up
+- summarize interview feedback
+- suggest relevant interview questions
+- suggest operational next actions
+- navigate quickly to relevant candidates, vacancies, interviews and tasks
+
+The core principle is:
+
+"Claudruit provides the intelligence. The recruiter makes the decision."
+
+Claudruit must NEVER:
+
+- autonomously hire a candidate
+- autonomously reject a candidate
+- make final employment decisions
+- create opaque candidate match scores
+- rank candidates based on unexplained AI judgments
+- infer protected characteristics
+- infer personality
+- infer emotions
+- infer culture fit
+- invent missing candidate information
+
+Claudruit should always distinguish between:
+
+- confirmed information
+- evidence found
+- partial evidence
+- information not found
+- unknown information
+
+Claudruit should explain which available recruitment data supports its answers.
+
+==================================================
+CLAUDRUIT EXPERIENCE
+==================================================
+
+Make Claudruit accessible:
+
+1. From the main navigation as:
+
+"Claudruit"
+
+2. As an AI assistant side panel throughout relevant areas of RecruitFlow AI.
+
+The side panel should understand the context of the page the recruiter is currently viewing.
+
+For example:
+
+When viewing Emma Janssens, Claudruit should understand that Emma is the active candidate.
+
+When viewing AI Consultant HR, Claudruit should understand that AI Consultant HR is the active vacancy.
+
+When viewing an interview, Claudruit should understand the candidate, vacancy and interview context.
+
+==================================================
+CLAUDRUIT INTERFACE
+==================================================
+
+Create a premium AI assistant interface containing:
+
+- Claudruit name and identity
+- conversational message history
+- text input
+- send button
+- suggested prompts
+- contextual actions
+- source references
+- loading state
+- clear conversation action
+
+Suggested prompts:
+
+"Who needs my attention today?"
+
+"Prepare my interview with Emma Janssens."
+
+"Which candidates have been waiting more than 5 days?"
+
+"Summarize the AI Consultant HR recruitment process."
+
+"What information is missing for Emma?"
+
+"Which interviews are missing feedback?"
+
+"Show me candidates with evidence of Workday experience."
+
+==================================================
+CLAUDRUIT DATA ACCESS
+==================================================
+
+Claudruit should use the recruitment information available inside RecruitFlow AI.
+
+This includes:
+
+- Candidates
+- Applications
+- Vacancies
+- Vacancy requirements
+- Candidate evidence
+- CV information
+- Interviews
+- Interview feedback
+- Notes
+- Tasks
+- Activities
+- Communications
+
+Claudruit must base its answers on available application data.
+
+If information is unavailable, Claudruit should explicitly say so instead of inventing an answer.
+
+==================================================
+CLAUDRUIT EXAMPLE CONVERSATIONS
+==================================================
+
+USER:
+
+"Which candidates for AI Consultant HR have evidence of recruitment experience and Workday experience?"
+
+CLAUDRUIT:
+
+"I found candidates with explicit evidence of both requirements."
+
+For each matching candidate show:
+
+- Candidate name
+- Relevant recruitment experience
+- Relevant Workday evidence
+- Current application stage
+- Source of the evidence
+- Link to Candidate 360
+
+Do not automatically rank the candidates.
+
+--------------------------------------------------
+
+USER:
+
+"Prepare my interview with Emma Janssens."
+
+CLAUDRUIT:
+
+"Here is your interview preparation for Emma Janssens."
+
+Relevant evidence:
+
+Recruitment experience:
+8 years
+
+Stakeholder management:
+Evidence available across multiple positions
+
+HR technology:
+Workday experience identified
+
+Languages:
+Dutch and English
+
+Areas requiring validation:
+
+- consulting experience
+- practical AI experience
+- salary expectations
+
+Suggested questions:
+
+1. Tell me about a recruitment process you improved using technology.
+
+2. What experience do you have advising stakeholders or internal clients?
+
+3. Which AI tools have you used in HR or recruitment?
+
+4. Tell me about your experience with Workday.
+
+5. What are your salary expectations and availability?
+
+Suggested next action:
+
+"Use the interview to validate consulting experience, practical AI experience and salary expectations."
+
+==================================================
+CLAUDRUIT ACTIONS
+==================================================
+
+1. Claudruit
+
+==================================================
+16. INTERVIEW MANAGEMENT
+==================================================
+
+Create an Interviews page.
+
+Show:
+
+Upcoming
+Completed
+Feedback Missing
+
+Each interview should have:
+
+Candidate
+Vacancy
+Interviewer
+Date
+Time
+Interview type
+Status
+
+When creating an interview allow:
+
+Date
+Time
+Interviewers
+Interview type
+Location
+Online meeting
+
+Interview types:
+
+Recruiter Screening
+Hiring Manager Interview
+Technical Interview
+Final Interview
+
+==================================================
+17. INTERVIEW FEEDBACK
+==================================================
+
+Create structured interview feedback.
+
+Sections:
+
+Overall notes
+
+Competencies
+
+Recruitment expertise
+Stakeholder management
+Technology experience
+Consulting skills
+Communication
+
+Use structured options such as:
+
+Strong evidence
+Evidence
+Limited evidence
+Not assessed
+
+DO NOT create an automated hiring recommendation.
+
+After feedback submission, AI may summarize the notes.
+
+Example:
+
+INTERVIEW SUMMARY
+
+Strong evidence:
+- stakeholder management
+- recruitment operations
+- ATS experience
+
+Requires further validation:
+- AI experience
+- consulting approach
+
+Suggested follow-up:
+
+Validate AI project experience during the next interview.
+
+==================================================
+18. COMMUNICATION
+==================================================
+
+Add candidate communication history.
+
+Example timeline:
+
+Nov 20
+Application received
+
+Nov 21
+Recruiter email sent
+
+Nov 23
+Screening interview scheduled
+
+Nov 24
+Screening completed
+
+Nov 25
+Moved to Interview
+
+Create buttons:
+
+Send Email
+Schedule Interview
+
+For the hackathon these integrations may be simulated.
+
+==================================================
+19. TASKS
+==================================================
+
+Create a Tasks page.
+
+Tasks should be generated manually or recommended by AI.
+
+Examples:
+
+Request feedback from hiring manager
+
+Follow up with Emma
+
+Review 5 new applications
+
+Prepare interview with Thomas
+
+Approve offer for Ahmed
+
+Properties:
+
+Task
+Related candidate
+Related vacancy
+Due date
+Priority
+Status
+
+Priority:
+
+High
+Medium
+Low
+
+==================================================
+20. REPORTING
+==================================================
+
+Create a lightweight Recruitment Analytics page.
+
+Show:
+
+Time to Hire
+Time to First Contact
+Applications per Vacancy
+Candidates per Stage
+Interview to Offer Ratio
+Offer Acceptance Rate
+Candidates Awaiting Action
+
+Example metrics:
+
+Average Time to Hire
+32 days
+
+Time to First Contact
+1.8 days
+
+Interview to Offer
+28%
+
+Offer Acceptance
+84%
+
+Add charts where useful.
+
+Focus on operational insights, not demographic profiling.
+
+==================================================
+21. SEARCH
+==================================================
+
+Add global search.
+
+Recruiters should be able to search:
+
+Candidates
+Vacancies
+
+Examples:
+
+"Emma Janssens"
+
+"Workday"
+
+"AI Consultant"
+
+"Antwerp"
+
+==================================================
+22. NOTIFICATIONS
+==================================================
+
+Create notifications such as:
+
+Interview feedback missing
+
+Candidate awaiting response
+
+New candidate added
+
+Upcoming interview
+
+Offer awaiting approval
+
+==================================================
+23. DATA MODEL
+==================================================
+
+Create a relational data model with at least:
+
+User
+Candidate
+Vacancy
+Application
+Interview
+InterviewFeedback
+Note
+Task
+Activity
+Communication
+Document
+
+IMPORTANT:
+
+Candidate and Application must be separate entities.
+
+A Candidate can have multiple Applications.
+
+A Vacancy can have multiple Applications.
+
+Suggested relationship:
+
+Candidate
+   |
+   +---- Application ---- Vacancy
+              |
+              +---- Interviews
+              |
+              +---- Feedback
+              |
+              +---- Notes
+              |
+              +---- Activity
+              |
+              +---- Communications
+
+==================================================
+24. DEMO DATA
+==================================================
+
+Populate the application with realistic fictional demo data.
+
+Create:
+
+12 vacancies
+at least 25 candidates
+multiple pipeline stages
+approximately 10 interviews
+multiple activities
+notes
+tasks
+missing feedback
+offers
+
+Use Belgian-style fictional profiles and locations such as:
+
+Antwerp
+Brussels
+Ghent
+Mechelen
+Leuven
+
+Create realistic recruitment profiles.
+
+Important:
+All candidate data must be fictional.
+
+==================================================
+25. MAIN DEMO VACANCY
+==================================================
+
+Use this as the primary end-to-end demo scenario:
+
+VACANCY:
+
+AI Consultant HR
+
+Department:
+Digital HR
+
+Location:
+Antwerp / Hybrid
+
+Hiring Manager:
+Sarah De Smet
+
+Recruiter:
+Hamza Yassine
+
+Employment Type:
+Full-time
+
+MUST-HAVE:
+
+3+ years HR or recruitment experience
+
+Experience working with HR technology
+
+Strong stakeholder management
+
+Dutch and English
+
+NICE-TO-HAVE:
+
+AI experience
+
+Consulting experience
+
+Workday or similar HRIS experience
+
+HR transformation experience
+
+Populate this vacancy with sufficient candidate data to demonstrate the entire workflow.
+
+==================================================
+26. PRIMARY DEMO CANDIDATE
+==================================================
+
+Use this fictional candidate:
+
+Emma Janssens
+
+Senior Recruiter
+
+Location:
+Antwerp
+
+Experience:
+8 years
+
+Languages:
+Dutch
+English
+
+Skills:
+
+Recruitment
+Talent Acquisition
+Sourcing
+Workday
+LinkedIn Recruiter
+Stakeholder Management
+Employer Branding
+
+Current application:
+
+AI Consultant HR
+
+Stage:
+
+Interview
+
+Missing information:
+
+Salary expectations
+AI project experience
+Consulting experience
+
+==================================================
+27. ACTIVITY AUDIT TRAIL
+==================================================
+
+Every significant recruitment action should create an activity.
+
+Examples:
+
+Candidate created
+
+CV uploaded
+
+Candidate moved from Screening to Interview
+
+Interview scheduled
+
+Feedback submitted
+
+Note added
+
+Communication sent
+
+Candidate rejected
+
+Offer created
+
+Store:
+
+event
+timestamp
+user
+candidate
+vacancy/application
+
+==================================================
+28. UX / UI REQUIREMENTS
+==================================================
+
+Design style:
+
+Modern
+Professional
+Premium B2B SaaS
+Minimalistic
+Data-driven
+
+Think:
+
+modern HR SaaS dashboard
+
+Use:
+
+Sidebar navigation
+Large clean cards
+Subtle shadows
+Rounded corners
+Professional typography
+Clear hierarchy
+
+Colors:
+
+Primary:
+Deep blue / indigo
+
+Success:
+Green
+
+Warning:
+Amber
+
+Critical:
+Red
+
+Neutral:
+Slate / grey
+
+Do not make the interface overly colorful.
+
+The design should feel like a realistic enterprise recruitment product.
+
+==================================================
+29. RESPONSIVE DESIGN
+==================================================
+
+Optimize primarily for desktop:
+
+1440x900
+
+But ensure basic responsiveness for tablet.
+
+==================================================
+30. INTERACTIONS
+==================================================
+
+Make the prototype interactive.
+
+At minimum implement:
+
+Navigation between screens
+
+Open vacancy
+
+Open candidate
+
+Move candidate between stages
+
+Create vacancy
+
+Add candidate
+
+Upload CV
+
+Add note
+
+Schedule interview
+
+Submit interview feedback
+
+Create task
+
+Open Claudruit
+
+Ask Claudruit predefined or free-form recruitment questions
+
+Filter candidates
+
+Search
+
+Recommended actions should navigate to the relevant action.
+
+==================================================
+31. AI SAFETY / RECRUITMENT PRINCIPLES
+==================================================
+
+This is an employment-related platform and should be designed with human oversight.
+
+Never infer or use:
+
+Age unless explicitly required and legally appropriate
+Gender
+Race
+Ethnicity
+Religion
+Sexual orientation
+Disability
+Political beliefs
+
+Do not infer personality, emotion, culture fit or other sensitive characteristics from CVs.
+
+Do not automatically rank or reject candidates based purely on AI-generated conclusions.
+
+AI results should reference actual candidate information.
+
+Differentiate clearly between:
+
+Evidence found
+Evidence missing
+Unknown information
+
+Whenever AI generates an insight, make clear what data supports the insight.
+
+Decision-making remains with the recruiter.
+
+==================================================
+32. HACKATHON EXPERIENCE
+==================================================
+
+The application must be optimized for a live hackathon demo.
+
+Prioritize:
+
+1. Visual polish
+2. Smooth navigation
+3. Realistic data
+4. AI interactions
+5. End-to-end workflow
+6. Easy-to-understand storytelling
+
+Avoid spending excessive effort on:
+
+Complex authentication
+
+Enterprise permissions
+
+Payroll
+
+Onboarding
+
+Contract management
+
+Complex integrations
+
+Advanced administration
+
+Career site functionality
+
+==================================================
+33. DEMO STORY
+==================================================
+
+The application should support this exact live demo:
+
+STEP 1
+
+Recruiter logs in.
+
+Morning Recruiter shows today's priorities.
+
+STEP 2
+
+Recruiter opens:
+
+AI Consultant HR
+
+STEP 3
+
+Recruiter views the candidate pipeline.
+
+STEP 4
+
+Recruiter uploads a new CV.
+
+STEP 5
+
+AI extracts candidate information.
+
+STEP 6
+
+AI compares evidence against vacancy requirements.
+
+STEP 7
+
+Recruiter opens Candidate 360.
+
+STEP 8
+
+Recruiter opens Claudruit and asks:
+
+"Prepare my interview with Emma Janssens."
+
+STEP 9
+
+AI generates interview preparation based on available evidence and missing information.
+
+STEP 10
+
+Recruiter schedules the interview.
+
+STEP 11
+
+Interview feedback is entered.
+
+STEP 12
+
+AI summarizes the interview evidence.
+
+STEP 13
+
+Recruiter decides the next pipeline stage.
+
+STEP 14
+
+Dashboard and activity history automatically update.
+
+This complete flow should feel coherent and connected.
+
+==================================================
+34. MVP PRIORITIES
+==================================================
+
+If development time is limited, prioritize features in this order:
+
+P0:
+
+Dashboard
+Morning Recruiter
+Vacancies
+Vacancy Details
+Candidate Pipeline
+Candidate 360
+Demo Data
+
+P1:
+
+CV upload
+CV extraction
+Vacancy requirement evidence
+Claudruit AI Recruiter
+
+P2:
+
+Interview management
+Interview feedback
+Tasks
+Activity timeline
+
+P3:
+
+Reports
+Notifications
+Advanced search
+
+Do not sacrifice the P0 and P1 experience to implement P3 features.
+
+==================================================
+35. FINAL PRODUCT EXPERIENCE
+==================================================
+
+When someone sees the application, they should immediately understand:
+
+"This is an AI-native recruitment operating system."
+
+It should NOT feel like:
+
+"A normal ATS with a chatbot added."
+
+The AI should be woven throughout the recruitment workflow.
+
+The central product promise is:
+
+RecruitFlow AI helps recruiters spend less time administering recruitment processes and more time making informed, human hiring decisions.
+
+Build the application as a working, polished hackathon MVP using reusable components and a coherent data model.
+
+Start by creating the complete application structure and core data model.
+
+Then implement the P0 features.
+
+Then implement the P1 AI features.
+
+Then add P2/P3 functionality if time allows.
+
+Ensure that the main AI Consultant HR + Emma Janssens demo journey works end-to-end before spending time on secondary functionality.
+
+==================================================
+36. FEATURE PROMPTS
+==================================================
+
+This master prompt is the foundation of the Claudruit prompt set.
+
+Feature prompts are ADDITIONS to this master prompt.
+They extend the existing application and never replace, override or redesign it.
+
+Always apply the master prompt first, then the feature prompts in numbered order.
+
+CLAUDRUIT
+│
+├── 01. MASTER PROMPT
+│   └── Core recruitment platform
+│
+├── 02. FEATURE PROMPT
+│   └── Voice Recruiter
+│
+├── 03. FEATURE PROMPT
+│   └── AI sourcing
+│
+├── 04. FEATURE PROMPT
+│   └── Candidate matching
+│
+├── 05. FEATURE PROMPT
+│   └── Interview Copilot
+│
+└── 06. FEATURE PROMPT
+    └── Recruitment Analytics

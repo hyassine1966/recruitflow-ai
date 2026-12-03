@@ -60,3 +60,7 @@ Candidate and Application are separate: a candidate can have several application
 - Claudruit uses deterministic intent matching over the app data, not a live LLM, so the demo is predictable.
 - State lives in memory: reloading the page resets the demo.
 - Historical KPIs in Reports (time to hire, first contact, conversion, acceptance) are demo figures.
+
+## Prompt set
+
+The prompts used to build Claudruit live in [`prompts/`](prompts/): the master prompt (01) and feature prompts (02–06).

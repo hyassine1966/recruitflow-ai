@@ -1,0 +1,7 @@
+==================================================
+05. FEATURE PROMPT: INTERVIEW COPILOT
+==================================================
+
+STATUS: Not yet written.
+
+This feature prompt is an ADDITION to the Claudruit Master Prompt (01).
