@@ -17,7 +17,7 @@ const ivThisWeek=()=>{const[a,b]=weekBounds();return S.interviews.filter(i=>i.at
 /* ================= STATE / ROUTER ================= */
 let RT={v:'home'};
 const UI={vacView:'cards',vacFilter:'All',cf:{q:'',vac:'',stage:'',loc:'',flag:''},vcf:'',ivTab:'upcoming',taskTab:'open',copilot:false,lastMove:null,aiTasks:null};
-function go(v,o={}){RT=Object.assign({v},o);UI.ctxIv=null;render();window.scrollTo(0,0);closeSearch()}
+function go(v,o={}){if(UI.playing){try{speechSynthesis.cancel()}catch(e){}UI.playing=null}RT=Object.assign({v},o);UI.ctxIv=null;render();window.scrollTo(0,0);closeSearch()}
 const NAVMAP={home:'home',vacancies:'vacancies',vac:'vacancies',newvac:'vacancies',candidates:'candidates',cand:'candidates',interviews:'interviews',tasks:'tasks',copilot:'copilot',voice:'voice',call:'voice',screening:'voice',reports:'reports',notifs:'notifs',settings:'settings',search:''};
 function render(){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===NAVMAP[RT.v]));

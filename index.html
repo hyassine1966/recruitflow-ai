@@ -307,6 +307,7 @@ textarea.in{height:auto;min-height:90px;padding:9px 11px;resize:vertical;line-he
 .vsec h4{font-size:11.5px;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
 .rec{display:flex;align-items:center;gap:10px;margin:10px 0 6px}.rec .bar{flex:1;height:6px;border-radius:3px;background:var(--grey-bg)}
 @media(max-width:900px){.grid[style*="340px"]{grid-template-columns:minmax(0,1fr)!important}}
+.tl2.now{outline:2px solid var(--pri);outline-offset:1px}
 </style></head><body>
 <div class="app">
  <aside class="side" aria-label="Main navigation">
@@ -909,7 +910,7 @@ const ivThisWeek=()=>{const[a,b]=weekBounds();return S.interviews.filter(i=>i.at
 /* ================= STATE / ROUTER ================= */
 let RT={v:'home'};
 const UI={vacView:'cards',vacFilter:'All',cf:{q:'',vac:'',stage:'',loc:'',flag:''},vcf:'',ivTab:'upcoming',taskTab:'open',copilot:false,lastMove:null,aiTasks:null};
-function go(v,o={}){RT=Object.assign({v},o);UI.ctxIv=null;render();window.scrollTo(0,0);closeSearch()}
+function go(v,o={}){if(UI.playing){try{speechSynthesis.cancel()}catch(e){}UI.playing=null}RT=Object.assign({v},o);UI.ctxIv=null;render();window.scrollTo(0,0);closeSearch()}
 const NAVMAP={home:'home',vacancies:'vacancies',vac:'vacancies',newvac:'vacancies',candidates:'candidates',cand:'candidates',interviews:'interviews',tasks:'tasks',copilot:'copilot',voice:'voice',call:'voice',screening:'voice',reports:'reports',notifs:'notifs',settings:'settings',search:''};
 function render(){
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===NAVMAP[RT.v]));
@@ -1611,7 +1612,7 @@ document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest(
    Task and Notification models. A Screening links candidate + vacancy (+ application if any).
    The AI organises job-related information; the recruiter makes every decision. */
 P.phone='<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>';
-P.up='<path d="m18 15-6-6-6 6"/>';P.down='<path d="m6 9 6 6 6-6"/>';P.play='<path d="M7 4v16l13-8z"/>';P.stop='<rect x="6" y="6" width="12" height="12" rx="2"/>';P.ffw='<path d="m13 19 9-7-9-7zM2 19l9-7-9-7z"/>';
+P.up='<path d="m18 15-6-6-6 6"/>';P.down='<path d="m6 9 6 6 6-6"/>';P.play='<path d="M7 4v16l13-8z"/>';P.stop='<rect x="6" y="6" width="12" height="12" rx="2"/>';P.ffw='<path d="m13 19 9-7-9-7zM2 19l9-7-9-7z"/>';P.vol='<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>';P.mute='<path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/>';
 const CALL_TYPES={prescreen:'AI pre-screening',vacancy:'Vacancy-specific screening',availability:'Availability check',followup:'Follow-up call',reactivation:'Talent pool reactivation'};
 const CALL_DESC={prescreen:'First screening before a human recruiter interview',vacancy:'Stated experience vs. the vacancy\'s job-related requirements',availability:'Still available and interested?',followup:'Reminder, missing information or next step',reactivation:'Reconnect with an existing candidate'};
 const VOICE_LANGS={Dutch:{code:'nl-BE'},English:{code:'en-GB'},French:{code:'fr-BE'}}; // extend here to add languages
@@ -1760,6 +1761,30 @@ function finalizeScreening(s,base){const c=cand(s.cand),v=vac(s.vac);const conv=
  delete s.live}
 const fmtDur=sec=>sec==null?'—':`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
 
+
+/* ---------- Demo audio: browser speech synthesis (synthetic voices) ---------- */
+UI.audio=true;
+const TTS={ok:typeof window!=='undefined'&&'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined',voices:[],gen:0,
+ load(){try{this.voices=speechSynthesis.getVoices()||[]}catch(e){this.voices=[]}},
+ cancel(){this.gen++;try{speechSynthesis.cancel()}catch(e){}}};
+if(TTS.ok){TTS.load();try{speechSynthesis.addEventListener('voiceschanged',()=>TTS.load())}catch(e){}}
+function ttsVoice(who){const en=TTS.voices.filter(x=>/^en/i.test(x.lang));if(!en.length)return null;
+ const ai=en.find(x=>/en-GB/i.test(x.lang))||en[0];if(who==='ai')return ai;
+ const rest=en.filter(x=>x!==ai);return rest.find(x=>/en-US/i.test(x.lang))||rest[0]||ai}
+function speak(text,who){if(!TTS.ok||!UI.audio)return Promise.resolve();const g=TTS.gen;const v=ttsVoice(who);
+ const parts=(text.match(/[^.!?]+[.!?]*/g)||[text]).map(x=>x.trim()).filter(Boolean);
+ const run=new Promise(res=>{let i=0;const next=()=>{if(g!==TTS.gen||i>=parts.length)return res();const u=new SpeechSynthesisUtterance(parts[i++]);
+  if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=who==='ai'?1.0:1.08;u.pitch=who==='ai'?1.05:0.85;u.onend=next;u.onerror=next;try{speechSynthesis.speak(u)}catch(e){res()}};next()});
+ return Promise.race([run,new Promise(r=>setTimeout(r,4000+text.length*110))])}
+async function speakOrWait(s,turn,ms){if(s.fast||!UI.audio||!TTS.ok)return new Promise(r=>setTimeout(r,s.fast?15:ms));const t0=Date.now();await speak(turn.text,turn.who);const left=Math.max(250,700-(Date.now()-t0));return new Promise(r=>setTimeout(r,s.fast?0:left))}
+const audioBtn=()=>TTS.ok?`<button class="btn ${UI.audio?'ai':''}" data-a="vaudio" aria-pressed="${UI.audio}">${ic(UI.audio?'vol':'mute','s')}${UI.audio?'Sound on':'Sound off'}</button>`:`<span class="small muted">No speech support in this browser</span>`;
+async function playTranscript(s){if(UI.playing===s.id){TTS.cancel();UI.playing=null;render();return}
+ if(!TTS.ok)return toast('This browser has no speech support');TTS.cancel();UI.playing=s.id;render();const g=TTS.gen;
+ const prev=UI.audio;UI.audio=true;
+ for(let i=0;i<s.transcript.length;i++){if(g!==TTS.gen||UI.playing!==s.id)break;document.querySelectorAll('.tl2.now').forEach(x=>x.classList.remove('now'));const el=document.querySelector(`.tl2[data-i="${i}"]`);if(el){el.classList.add('now');el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+  await speak(s.transcript[i].text,s.transcript[i].who);await new Promise(r=>setTimeout(r,250))}
+ UI.audio=prev;if(UI.playing===s.id){UI.playing=null;render()}}
+
 /* ---------- Screening lifecycle ---------- */
 function newScreening(o){const c=cand(o.cand),v=vac(o.vac);const ap=appsOfCand(c.id).find(a=>a.vac===v.id&&a.status==='active');
  const s={id:nid('vs'),cand:c.id,vac:v.id,app:ap?.id||null,rec:ME,type:o.type,lang:o.lang,phone:c.phone,provider:VS.provider,providerCallId:null,status:'Draft',consent:'pending',scheduledAt:null,startedAt:null,endedAt:null,duration:null,
@@ -1771,10 +1796,10 @@ function startCall(s){const prov=PROVIDERS[s.provider]||PROVIDERS.demo;s.attempt
 async function playCall(s){const sl=sleepFor(s);const c=cand(s.cand);const conv=buildConv(s);s._conv=conv;s.live={phase:0,shown:0,speaking:null};
  s.status='Calling';s.startedAtReal=Date.now();callTick(s);await sl(1100);
  s.live.phase=1;callTick(s);await sl(1600);
- if(['noanswer','busy','failed'].includes(conv.result)){if(conv.turns.length){s.status='Connected';s.live.phase=2;s.live.voicemail=true;s.live.shown=1;s.live.speaking='ai';callTick(s);await sl(2400)}finish(s);return}
+ if(['noanswer','busy','failed'].includes(conv.result)){if(conv.turns.length){s.status='Connected';s.live.phase=2;s.live.voicemail=true;s.live.shown=1;s.live.speaking='ai';callTick(s);await speakOrWait(s,conv.turns[0],2400)}finish(s);return}
  s.status='Connected';s.live.phase=2;callTick(s);await sl(800);s.status='In conversation';s.live.phase=3;
  for(let i=0;i<conv.turns.length;i++){if(s.endReq){conv.turns.length=i;conv.result=conv.result==='completed'?'hangup':conv.result;break}
-  s.live.shown=i+1;s.live.speaking=conv.turns[i].who;callTick(s);await sl(900+Math.min(1600,conv.turns[i].text.length*14))}
+  s.live.shown=i+1;s.live.speaking=conv.turns[i].who;callTick(s);await speakOrWait(s,conv.turns[i],900+Math.min(1600,conv.turns[i].text.length*14))}
  s.live.speaking=null;s.live.phase=4;callTick(s);await sl(900);s.live.phase=5;callTick(s);await sl(1100);s.live.phase=6;callTick(s);await sl(1100);finish(s)}
 function finish(s){finalizeScreening(s,s.startedAtReal||Date.now());s.live={phase:7,done:true};callTick(s);toast(s.review==='required'?`Screening completed — recruiter review required`:`Call ended: ${s.status}`)}
 function callTick(s){if((RT.v==='call'&&RT.id===s.id)||RT.v==='voice'||(RT.v==='cand'&&RT.id===s.cand)){render();const tr=document.getElementById('vtr');if(tr)tr.scrollTop=tr.scrollHeight}else{$('#vcnt')&&($('#vcnt').textContent=S.screenings.filter(x=>x.review==='required').length||'')}}
@@ -1817,12 +1842,12 @@ VIEWS.call=()=>{const s=byId(S.screenings,RT.id);if(!s)return'<div class="empty"
  let el=0;turns.forEach(x=>el+=Math.round(4+x.text.length/15));
  return`<div class="crumb"><a data-a="nav" data-p="voice">Voice Recruiter</a>${ic('chev','s')}<span>Call · ${esc(c.name)}</span></div>
  <div class="ph"><div><div class="row"><h1>AI Voice Screening</h1>${demoTag}</div><p>${esc(c.name)} · ${esc(v.title)} · ${CALL_TYPES[s.type]} · ${s.lang} · ${esc(s.phone)}</p></div>
- <div class="row">${!L.done?btn('vfast','Skip to end',{p:s.id,icon:'ffw'})+btn('vend','End call',{p:s.id,cls:'danger',icon:'stop'}):btn('vopen','Open recruiter review',{p:s.id,cls:'p'})}</div></div>
+ <div class="row">${!L.done?audioBtn()+btn('vfast','Skip to end',{p:s.id,icon:'ffw'})+btn('vend','End call',{p:s.id,cls:'danger',icon:'stop'}):btn('vopen','Open recruiter review',{p:s.id,cls:'p'})}</div></div>
  <div class="grid" style="grid-template-columns:minmax(0,340px) minmax(0,1fr)">
  <div class="col" style="gap:16px"><div class="card pad callcard"><div class="row" style="justify-content:center">${av(c.name,'lg')}</div><h2 style="text-align:center;margin-top:10px">${esc(c.name)}</h2><div class="small muted" style="text-align:center">${esc(s.phone)}</div>
   <div class="wave ${L.speaking?'on':''}">${'<i></i>'.repeat(9)}</div><div style="text-align:center;font-weight:600">${L.done?(s.review==='required'?'Recruiter Review Required':s.status):L.speaking==='ai'?(L.voicemail?'Leaving voicemail…':'AI Recruiter speaking…'):L.speaking==='cand'?'Candidate speaking…':PHASES(s)[L.phase]}</div><div class="num" style="text-align:center;font-size:24px;font-weight:700;margin-top:6px">${fmtDur(el)}</div></div>
   <div class="card pad"><h3>Call status</h3><div class="phases">${PHASES(s).map((p,i)=>`<div class="${i<L.phase||L.done?'done':i===L.phase?'now':''}">${i<L.phase||L.done?ic('ok','s'):i===L.phase?'<span class="spin"></span>':'<span class="pd"></span>'}<span>${esc(p)}</span></div>`).join('')}</div></div></div>
- <div class="card" style="display:flex;flex-direction:column;min-height:560px"><div class="ch"><h3>Live transcript</h3><span class="small muted">${s.lang} call · shown in English · synthetic</span></div><div class="vtr" id="vtr">${turns.map(x=>`<div class="tl2 ${x.who}"><span class="who2">${x.who==='ai'?'Claudruit Voice Recruiter':esc(c.first)}</span><div>${esc(x.text)}</div></div>`).join('')||'<div class="empty">Waiting for the call to connect…</div>'}</div></div></div>`};
+ <div class="card" style="display:flex;flex-direction:column;min-height:560px"><div class="ch"><h3>Live transcript</h3><span class="small muted">${s.lang} call · shown and spoken in English · synthetic browser voices</span></div><div class="vtr" id="vtr">${turns.map(x=>`<div class="tl2 ${x.who}"><span class="who2">${x.who==='ai'?'Claudruit Voice Recruiter':esc(c.first)}</span><div>${esc(x.text)}</div></div>`).join('')||'<div class="empty">Waiting for the call to connect…</div>'}</div></div></div>`};
 function sumSections(s){const F=k=>s.data?.facts.filter(f=>k.test(f.label));const fv=re=>s.data?.facts.find(f=>re.test(f.label))?.value;const out=[];
  out.push(['Current situation',fv(/^Current role/)?[`Currently working as ${fv(/^Current role/)}${fv(/^Current industry/)?' in '+fv(/^Current industry/).toLowerCase():''}.`,...(fv(/^Changes/)?[fv(/^Changes/)]:[]),...(fv(/^Currently looking/)?['Currently looking: '+fv(/^Currently looking/)]:[])]:['Not discussed.']]);
  const ex=F(/Experience|Profiles|Vacancies managed|End-to-end|Recent example|^Experience recruiting/)||[];const reqs=(s.data?.facts||[]).filter(f=>/^(req|nice):/.test(f.k));
@@ -1846,9 +1871,9 @@ VIEWS.screening=()=>{const s=byId(S.screenings,RT.id);if(!s)return'<div class="e
   <div class="pad"><div class="kv" style="grid-template-columns:repeat(4,minmax(0,1fr))">${[['Candidate',c.name],['Vacancy',v.title],['Duration',fmtDur(s.duration)],['Status',s.status+(s.incomplete?' (incomplete)':'')]].map(([k,x])=>`<div><small>${k}</small><b>${esc(x)}</b></div>`).join('')}</div>
   ${sumSections(s).map(([h,l])=>`<div class="vsec"><h4>${h.toUpperCase()}</h4>${l.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`).join('')}</div></div>
  <div class="card"><div class="ch"><h3>Questions &amp; Answers</h3><span class="small muted">${s.qa.length} questions</span></div><div class="list" style="margin-top:8px">${s.qa.map(q=>`<div class="li" style="display:block"><div class="small muted">Q · ${esc(q.q)}</div><div><b>A ·</b> ${esc(q.a)}</div>${q.fu.map(([fq,fa])=>`<div style="margin:6px 0 0 14px"><div class="small muted">Follow-up · ${esc(fq)}</div><div>${esc(fa)}</div></div>`).join('')}</div>`).join('')||'<div class="empty">No questions were answered.</div>'}</div></div>
- <div class="card"><div class="ch"><h3>Transcript</h3><div class="row"><span class="small muted">${s.lang} call · shown in English · synthetic</span>${btn('vregen','Regenerate transcript',{p:s.id,q:'transcript',cls:'sm ghost'})}</div></div><div class="vtr" style="max-height:460px">${s.transcript.map(x=>`<div class="tl2 ${x.who}"><span class="who2">${fmtDur(x.t)} · ${x.who==='ai'?'Claudruit Voice Recruiter':esc(c.first)}</span><div>${esc(x.text)}</div></div>`).join('')}</div></div>
+ <div class="card"><div class="ch"><h3>Transcript</h3><div class="row"><span class="small muted">${s.lang} call · shown in English · synthetic</span>${btn('vplay',UI.playing===s.id?'Stop audio':'Play audio',{p:s.id,cls:'sm ai',icon:UI.playing===s.id?'stop':'play'})}${btn('vregen','Regenerate transcript',{p:s.id,q:'transcript',cls:'sm ghost'})}</div></div><div class="vtr" style="max-height:460px">${s.transcript.map((x,i)=>`<div class="tl2 ${x.who}" data-i="${i}"><span class="who2">${fmtDur(x.t)} · ${x.who==='ai'?'Claudruit Voice Recruiter':esc(c.first)}</span><div>${esc(x.text)}</div></div>`).join('')}</div></div>
  </div><div class="col" style="gap:16px">
- <div class="card pad"><h3>Recording</h3>${s.recording?`<div class="rec">${ic('play','s')}<span class="bar"><i style="width:0"></i></span><span class="num small">${fmtDur(s.duration)}</span></div><div class="small muted">${esc(s.recording)} · demo: no audio is produced</div>`:`<p class="small muted" style="margin:6px 0 0">Recording was not enabled for this call. The transcript is available.</p>`}</div>
+ <div class="card pad"><h3>Recording</h3>${s.recording?`<div class="rec"><button class="iconbtn" data-a="vplay" data-p="${s.id}" aria-label="Play recording">${ic(UI.playing===s.id?'stop':'play','s')}</button><span class="bar"><i style="width:${UI.playing===s.id?'40%':'0'}"></i></span><span class="num small">${fmtDur(s.duration)}</span></div><div class="small muted">${esc(s.recording)} · demo: synthetic browser voices read the transcript</div>`:`<p class="small muted" style="margin:6px 0 0">Recording was not enabled for this call. You can still listen to the transcript with synthetic voices.</p>${s.transcript.length?btn('vplay',UI.playing===s.id?'Stop audio':'Play transcript audio',{p:s.id,cls:'sm ai',icon:UI.playing===s.id?'stop':'play'}):''}`}</div>
  <div class="card pad"><div class="row between"><h3>Extracted candidate information</h3><span class="badge pri">Candidate stated</span></div><dl class="ex" style="margin-top:10px">${s.data.facts.map(f=>`<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join('')||'<dd>None</dd>'}</dl>
   ${s.data.interp.length?`<div class="hr"></div><div class="row between"><h4>AI interpretation</h4><span class="aitag">verify</span></div><ul class="small" style="padding-left:18px;margin:6px 0 0">${s.data.interp.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
   <div class="small muted" style="margin-top:10px">Facts are stored separately from AI interpretation. Unknown items are marked “Not discussed”, never assumed.</div></div>
@@ -1923,7 +1948,8 @@ Object.assign(ACT,{
  vrun:p=>{const s=byId(S.screenings,p);go('call',{id:s.id});startCall(s)},
  vretry:p=>{const s=byId(S.screenings,p);if(['busy','failed','noanswer'].includes(s.outcome))s.outcome='completed';s.status='Calling';s.failReason=null;s.data=null;s.transcript=[];log('AI Voice Screening retried',{cand:s.cand,app:s.app,vac:s.vac,type:'voice'});go('call',{id:s.id});startCall(s)},
  vcall:p=>go('call',{id:p}),vopen:p=>{const s=byId(S.screenings,p);if(['Calling','Connected','In conversation'].includes(s.status)&&s.live&&!s.live.done)return go('call',{id:p});if(s.status==='Draft')return openWizard(null,p);closeModal();go('screening',{id:p})},
- vfast:p=>{byId(S.screenings,p).fast=true},vend:p=>{PROVIDERS.demo.endCall(byId(S.screenings,p));toast('Ending call…')},
+ vfast:p=>{byId(S.screenings,p).fast=true;TTS.cancel()},vend:p=>{PROVIDERS.demo.endCall(byId(S.screenings,p));TTS.cancel();toast('Ending call…')},
+ vaudio:()=>{UI.audio=!UI.audio;if(!UI.audio)TTS.cancel();render();toast(UI.audio?'Sound on — synthetic browser voices':'Sound off')},vplay:p=>playTranscript(byId(S.screenings,p)),
  vregen:(p,q)=>{const s=byId(S.screenings,p);s.updatedAt=Date.now();log(`${q==='summary'?'AI summary':'Transcript'} regenerated`,{cand:s.cand,app:s.app,vac:s.vac,type:'voice'});render();toast(q==='summary'?'Summary regenerated from the stored transcript':'Transcript regenerated from the call record')},
  vrev:(p,q)=>{const s=byId(S.screenings,p);const c=cand(s.cand);
   if(q==='continue'){reviewScreening(s,'continue');if(s.app){render();mMove(s.app)}else{const aid=nid('a');S.applications.push({id:aid,cand:c.id,vac:s.vac,stage:'NEW',stageSince:Date.now(),appliedAt:Date.now(),lastContact:Date.now(),status:'active',offer:null});s.app=aid;log(`${c.name} added to ${vac(s.vac).title} after voice screening review`,{cand:c.id,app:aid,vac:s.vac,type:'create'});render();toast(`${c.first} added to the ${vac(s.vac).title} pipeline`)}return}
