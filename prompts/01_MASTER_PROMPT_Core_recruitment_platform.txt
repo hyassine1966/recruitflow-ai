@@ -2,7 +2,7 @@ You are a senior product designer, UX designer, full-stack engineer, AI engineer
 
 Build a polished, working MVP web application called:
 
-RECRUITFLOW AI
+CLAUDRUIT
 
 Tagline:
 "From vacancy to hire, with AI doing the admin and recruiters making the decisions."
@@ -11,7 +11,7 @@ Tagline:
 1. PRODUCT VISION
 ==================================================
 
-RecruitFlow AI is an AI-native Applicant Tracking System and Recruitment Case Management platform.
+Claudruit is an AI-native Applicant Tracking System and Recruitment Case Management platform.
 
 It should feel inspired by modern recruitment platforms such as Bullhorn, Recruitee and Workday, but it must NOT simply copy them.
 
@@ -19,7 +19,7 @@ The key differentiator is:
 
 Traditional ATS platforms require recruiters to manually update, search, summarize and manage large amounts of recruitment information.
 
-RecruitFlow AI should proactively help recruiters understand:
+Claudruit should proactively help recruiters understand:
 
 - what needs attention
 - which candidates require follow-up
@@ -628,11 +628,11 @@ Move stage
 15. SCREEN 5: CLAUDRUIT – AI RECRUITER
 ==================================================
 
-Create an AI-native recruiting assistant inside RecruitFlow AI called:
+Create an AI-native recruiting assistant inside Claudruit called:
 
 CLAUDRUIT
 
-Claudruit is the intelligent AI recruiting assistant within RecruitFlow AI.
+Claudruit is the intelligent AI recruiting assistant within Claudruit.
 
 Claudruit should feel like an integrated member of the recruitment workflow, not like a generic chatbot added to an ATS.
 
@@ -688,7 +688,7 @@ Make Claudruit accessible:
 
 "Claudruit"
 
-2. As an AI assistant side panel throughout relevant areas of RecruitFlow AI.
+2. As an AI assistant side panel throughout relevant areas of Claudruit.
 
 The side panel should understand the context of the page the recruiter is currently viewing.
 
@@ -736,7 +736,7 @@ Suggested prompts:
 CLAUDRUIT DATA ACCESS
 ==================================================
 
-Claudruit should use the recruitment information available inside RecruitFlow AI.
+Claudruit should use the recruitment information available inside Claudruit.
 
 This includes:
 
@@ -1536,7 +1536,7 @@ The AI should be woven throughout the recruitment workflow.
 
 The central product promise is:
 
-RecruitFlow AI helps recruiters spend less time administering recruitment processes and more time making informed, human hiring decisions.
+Claudruit helps recruiters spend less time administering recruitment processes and more time making informed, human hiring decisions.
 
 Build the application as a working, polished hackathon MVP using reusable components and a coherent data model.
 
@@ -1576,7 +1576,7 @@ CLAUDRUIT
 │   └── Candidate matching
 │
 ├── 05. FEATURE PROMPT
-│   └── Interview Copilot
+│   └── Claudruit
 │
 └── 06. FEATURE PROMPT
     └── Recruitment Analytics

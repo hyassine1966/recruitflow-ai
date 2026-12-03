@@ -16,7 +16,7 @@ CLAUDRUIT
 │   └── Candidate matching
 │
 ├── 05. FEATURE PROMPT
-│   └── Interview Copilot
+│   └── Claudruit
 │
 └── 06. FEATURE PROMPT
     └── Recruitment Analytics
@@ -28,7 +28,7 @@ CLAUDRUIT
 | 02 | `02_FEATURE_PROMPT_Voice_Recruiter.txt` | Integration rules written; feature specification still to add |
 | 03 | `03_FEATURE_PROMPT_AI_sourcing.txt` | Not yet written |
 | 04 | `04_FEATURE_PROMPT_Candidate_matching.txt` | Not yet written |
-| 05 | `05_FEATURE_PROMPT_Interview_Copilot.txt` | Not yet written |
+| 05 | `05_FEATURE_PROMPT_Claudruit.txt` | Not yet written |
 | 06 | `06_FEATURE_PROMPT_Recruitment_Analytics.txt` | Not yet written |
 
 Use the master prompt first. Each feature prompt is an addition: it extends the existing application and never replaces or redesigns it.
